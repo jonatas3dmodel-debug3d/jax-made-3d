@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profileUrl, syncedAt } from "./artstation.js";
 import { languages } from "./copy.js";
-import { artstation, email, groupKeys, stats, whatsapp } from "./data.js";
-import { buildGallery } from "./gallery.js";
+import { artstation, compareImages, email, groupKeys, marqueeTools, stats, whatsapp } from "./data.js";
+import { buildGallery, localImage } from "./gallery.js";
 import { CountUp, prefersReducedMotion, usePauseOffscreen, useReveal, useScrollEffects, useScrollSpy } from "./hooks.jsx";
 import { LangProvider, useLang } from "./i18n.jsx";
 import { loadVisitors } from "./visitors.js";
@@ -27,6 +27,23 @@ function WhatsAppIcon() {
       <path d="M8.7 7.7c.2-.4.5-.4.8-.4l.5.5.8 1.8-.6.9c.7 1.4 1.9 2.5 3.4 3.1l.9-.9 1.8.9c.1.3.1.6 0 .9-.2.6-1 1.2-1.8 1.1-3.2-.5-6.1-3.3-6.6-6.5 0-.5.1-1 .3-1.4Z" fill="currentColor" />
     </svg>
   );
+}
+
+/** Plays a muted loop only while it is on screen (and never with reduced motion). */
+function useInViewPlay(ref, enabled = true) {
+  useEffect(() => {
+    const video = ref.current;
+    if (!enabled || !video || prefersReducedMotion() || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [ref, enabled]);
 }
 
 /* -------------------------------------------------------------------------------------------- */
@@ -71,8 +88,9 @@ function Header({ active }) {
       </a>
 
       <nav id="menu" className="topbar__nav" aria-label={t.nav.label}>
-        {sectionIds.map((id) => (
+        {sectionIds.map((id, index) => (
           <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined} onClick={close}>
+            <small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small>
             {t.nav[navKeys[id]]}
           </a>
         ))}
@@ -102,6 +120,30 @@ function Header({ active }) {
         </button>
       </div>
     </header>
+  );
+}
+
+/** Vertical rail on the right edge: one dot per section, the line fills with the scroll (hooks.jsx). */
+function Rail({ active }) {
+  const { t } = useLang();
+  const ids = ["top", ...sectionIds];
+  const current = active ?? "top";
+  return (
+    <nav className="rail" aria-hidden="true">
+      <span className="rail__line" aria-hidden="true">
+        <span className="rail__fill" />
+      </span>
+      <ol>
+        {ids.map((id) => (
+          <li key={id}>
+            <a href={`#${id}`} aria-current={current === id ? "true" : undefined} tabIndex={-1}>
+              <span className="rail__label">{id === "top" ? t.nav.home : t.nav[navKeys[id]]}</span>
+              <i aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
@@ -140,40 +182,115 @@ function Visitors() {
 }
 
 /* -------------------------------------------------------------------------------------------- */
+/** Before/after of the same Block 406 room: drag (or use the arrow keys) to wipe from the blockout to the final game. */
+function Compare() {
+  const { t } = useLang();
+  const c = t.compare;
+  const before = useMemo(() => localImage(compareImages.before, c.altBefore), [c]);
+  const after = useMemo(() => localImage(compareImages.after, c.altAfter), [c]);
+  const [pos, setPos] = useState(50);
+  const touched = useRef(false);
+
+  // One gentle sweep after load, so visitors notice it can be dragged. Stops as soon as someone touches it.
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    let frame = 0;
+    const start = performance.now() + 1600;
+    const duration = 2600;
+    const tick = (now) => {
+      if (touched.current) return;
+      const p = (now - start) / duration;
+      if (p >= 1) {
+        setPos(50);
+        return;
+      }
+      if (p > 0) setPos(50 + Math.sin(p * Math.PI * 2) * 24 * (1 - p));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const grab = () => {
+    touched.current = true;
+  };
+
+  return (
+    <figure className="compare" style={{ "--pos": `${pos}%` }}>
+      <div className="compare__stage">
+        <img className="compare__img" src={after.src} srcSet={after.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={after.width} height={after.height} alt={after.alt} fetchPriority="high" decoding="async" />
+        <img className="compare__img compare__img--before" src={before.src} srcSet={before.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={before.width} height={before.height} alt={before.alt} decoding="async" />
+        <span className="compare__tag compare__tag--before" aria-hidden="true">
+          {c.before}
+        </span>
+        <span className="compare__tag compare__tag--after" aria-hidden="true">
+          {c.after}
+        </span>
+        <span className="compare__handle" aria-hidden="true">
+          <i>‹ ›</i>
+        </span>
+        <input
+          className="compare__range"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value={Math.round(pos)}
+          aria-label={c.label}
+          onPointerDown={grab}
+          onKeyDown={grab}
+          onChange={(event) => {
+            grab();
+            setPos(Number(event.target.value));
+          }}
+        />
+      </div>
+      <figcaption>
+        <span>
+          <b aria-hidden="true">↔</b> {c.hint}
+        </span>
+        <span translate="no">{c.caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Hero() {
   const { t } = useLang();
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero__media">
-        <img className="hero__image" src="/work/environment-night.webp" alt={t.hero.imageAlt} width="1325" height="894" fetchPriority="high" decoding="async" />
+      <div className="hero__media" aria-hidden="true">
+        <img className="hero__image" src="/work/environment-night.webp" alt="" width="1325" height="894" decoding="async" />
       </div>
       <div className="hero__veil" />
       <div className="hero__grid" aria-hidden="true" />
-      <div className="hero__scan" aria-hidden="true" />
-      <div className="hero__signal" aria-hidden="true">
-        <span>ENV / 3D</span>
-        <i />
-        <span>REALTIME</span>
-      </div>
 
-      <div className="hero__content">
-        <div className="eyebrow">
-          <i /> {t.hero.eyebrow}
+      <div className="hero__layout">
+        <div className="hero__content">
+          <span className="badge badge--outline">{t.hero.badge}</span>
+          <p className="eyebrow">
+            <i /> {t.hero.eyebrow}
+          </p>
+          <h1 id="hero-title">
+            {t.hero.line1}
+            <span>{t.hero.line2}</span>
+          </h1>
+          <ul className="roles" translate="no">
+            {t.hero.roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
+          <p className="hero__text">{t.hero.text}</p>
+          <div className="hero__actions">
+            <a className="button button--primary" href="#trabalhos">
+              {t.hero.explore} <span aria-hidden="true">↓</span>
+            </a>
+            <a className="button button--ghost" href="#contato">
+              {t.hero.contact}
+            </a>
+          </div>
         </div>
-        <h1 id="hero-title">
-          {t.hero.line1}
-          <span>{t.hero.line2}</span>
-        </h1>
-        <p>{t.hero.text}</p>
-        <div className="hero__actions">
-          <a className="button button--primary" href="#trabalhos">
-            {t.hero.explore} <span aria-hidden="true">↓</span>
-          </a>
-          <a className="button button--glass" href="#contato">
-            {t.hero.contact} <span aria-hidden="true">↓</span>
-          </a>
-          <Visitors />
-        </div>
+        <Compare />
       </div>
 
       <div className="hero__bar">
@@ -187,18 +304,35 @@ function Hero() {
             </li>
           ))}
         </ul>
-        <p className="availability">
-          <i /> {t.hero.available}
-        </p>
+        <div className="hero__status">
+          <Visitors />
+          <p className="availability">
+            <i /> {t.hero.available}
+          </p>
+        </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="hero__mark" aria-hidden="true">
-        JAX / 3D
+function Marquee() {
+  const { t } = useLang();
+  return (
+    <section className="marquee" aria-label={t.marquee}>
+      <ul className="sr-only">
+        {marqueeTools.map((tool) => (
+          <li key={tool}>{tool}</li>
+        ))}
+      </ul>
+      <div className="marquee__track" aria-hidden="true" translate="no">
+        {[0, 1].map((copyIndex) => (
+          <div className="marquee__group" key={copyIndex}>
+            {marqueeTools.map((tool) => (
+              <span key={tool}>{tool}</span>
+            ))}
+          </div>
+        ))}
       </div>
-      <a className="hero__scroll" href="#trabalhos" aria-label={t.hero.scrollLabel}>
-        <span>{t.hero.scroll}</span>
-        <i aria-hidden="true" />
-      </a>
     </section>
   );
 }
@@ -359,63 +493,94 @@ function Lightbox({ items, index, start, onChange, onClose }) {
   );
 }
 
-/** Destaque do último lançamento: vídeo curto em loop, o meu papel e os botões para jogar e para ver o passo a passo. */
-function Featured({ project, onWatch }) {
+/* -------------------------------------------------------------------------------------------- */
+/** A game as a full card: what it is, four highlights, my role, and the media (loop video or cover + thumbnails). */
+function GameCard({ project, flip, onOpen }) {
   const { t } = useLang();
-  const f = t.featured;
+  const g = t.games;
+  const card = g.cards[project.key];
   const videoRef = useRef(null);
   const loop = project.images.find((image) => image.video && image.loop);
-  const reduced = prefersReducedMotion();
+  const walkthrough = project.images.findIndex((image) => image.video && !image.loop);
+  useInViewPlay(videoRef, Boolean(loop));
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || reduced || !("IntersectionObserver" in window)) return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [reduced]);
+  const stills = project.images.map((image, index) => ({ image, index })).filter(({ image }) => !image.video);
+  const thumbs = stills.slice(1, 4);
+  const main = loop ?? project.cover;
+  const mainIndex = project.images.indexOf(main);
 
-  if (!loop) return null;
+  if (!card) return null;
   return (
-    <section className="featured" aria-labelledby="featured-title">
-      <div className="featured__media reveal">
-        <video ref={videoRef} src={loop.video} poster={loop.poster} aria-label={f.videoLabel} muted loop playsInline preload="none" controls={reduced} />
-        <span className="featured__tag">{f.eyebrow}</span>
-      </div>
-      <div className="featured__copy reveal" style={{ "--reveal-delay": "120ms" }}>
-        <h2 id="featured-title" translate="no">
-          {project.title}
-        </h2>
-        <p>{f.pitch}</p>
-        <div className="featured__role">
-          <span>{f.roleLabel}</span>
-          <ul className="chips">
-            {f.role.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <p className="featured__team">{f.team}</p>
-        <div className="featured__actions">
-          <a className="button button--primary" href={project.externalUrl} target="_blank" rel="noreferrer">
-            {f.play} <Arrow />
-          </a>
-          <button type="button" className="button button--outline" onClick={onWatch}>
-            {f.watch} <span aria-hidden="true">▶</span>
+    <article className={`game reveal${flip ? " game--flip" : ""}`} aria-labelledby={`game-${project.key}`}>
+      <div className="game__copy">
+        <span className="game__kicker">{card.kicker}</span>
+        <h4 id={`game-${project.key}`}>
+          <span translate="no">{project.title}</span>
+          <em className="badge">{card.badge}</em>
+        </h4>
+        <p className="game__tagline">{card.tagline}</p>
+        <dl className="game__features">
+          {card.features.map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        {project.role && (
+          <p className="game__role">
+            <span>{g.roleLabel}</span> {project.role}
+          </p>
+        )}
+        <ul className="chips">
+          {project.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <div className="game__actions">
+          {project.externalUrl && (
+            <a className="button button--primary" href={project.externalUrl} target="_blank" rel="noreferrer">
+              {t.lightbox.play[project.store] ?? t.lightbox.play.itch} <Arrow />
+            </a>
+          )}
+          {walkthrough >= 0 && (
+            <button type="button" className="button button--ghost" onClick={() => onOpen(walkthrough)}>
+              {g.watch} <span aria-hidden="true">▶</span>
+            </button>
+          )}
+          <button type="button" className="button button--ghost" onClick={() => onOpen(0)}>
+            {g.gallery(project.images.length)}
           </button>
         </div>
       </div>
-    </section>
+
+      <div className="game__media">
+        <button type="button" className="game__main" onClick={() => onOpen(Math.max(mainIndex, 0))} aria-label={t.work.open(project.title)}>
+          {loop ? (
+            <video ref={videoRef} src={loop.video} poster={loop.poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+          ) : (
+            <img src={project.cover.src} srcSet={project.cover.srcSet} sizes="(max-width: 900px) 92vw, 640px" width={project.cover.width} height={project.cover.height} alt={project.cover.alt} loading="lazy" decoding="async" />
+          )}
+          <span className="game__zoom" aria-hidden="true">
+            ＋
+          </span>
+        </button>
+        {thumbs.length > 0 && (
+          <ul className="game__thumbs">
+            {thumbs.map(({ image, index }) => (
+              <li key={image.src}>
+                <button type="button" onClick={() => onOpen(index)} aria-label={t.lightbox.thumb(index + 1, project.images.length)}>
+                  <img src={image.thumb} alt="" loading="lazy" decoding="async" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
   );
 }
 
-/* -------------------------------------------------------------------------------------------- */
 function Work({ curated, recent, onOpen }) {
   const { t } = useLang();
 
@@ -442,7 +607,7 @@ function Work({ curated, recent, onOpen }) {
     <section className="work section" id="trabalhos" aria-labelledby="work-title">
       <div className="section__head reveal">
         <div>
-          <span className="section__index">/ 01</span>
+          <span className="section__index">01 · {t.nav.work}</span>
           <h2 id="work-title">{t.work.title}</h2>
         </div>
         <p>{t.work.text}</p>
@@ -464,41 +629,47 @@ function Work({ curated, recent, onOpen }) {
               <h3 id={`grupo-${key}-title`}>{t.work.groups[key].title}</h3>
               <p>{t.work.groups[key].text}</p>
             </header>
-            <div className="project-grid is-uniform" onPointerMove={tilt} onPointerOut={untilt}>
-              {list.map((project, index) => (
-                <button
-                  type="button"
-                  className="project reveal"
-                  key={project.key}
-                  onClick={() => onOpen("work", curated.indexOf(project))}
-                  aria-label={t.work.open(project.title)}
-                  style={{ "--reveal-delay": `${(index % 2) * 110}ms` }}
-                >
-                  <img
-                    src={project.cover.src}
-                    srcSet={project.cover.srcSet}
-                    sizes="(max-width: 900px) 100vw, 615px"
-                    width={project.cover.width}
-                    height={project.cover.height}
-                    alt={project.cover.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="project__shade" />
-                  <span className="project__shine" aria-hidden="true" />
-                  <span className="project__number">{String(curated.indexOf(project) + 1).padStart(2, "0")}</span>
-                  {project.images.some((image) => image.video) && <span className="project__badge">▶ {t.work.videoBadge}</span>}
-                  {project.images.length > 1 && <span className="project__count">{t.work.items(project.images.length)}</span>}
-                  <span className="project__copy">
-                    <small>{project.subtitle}</small>
-                    <strong translate="no">{project.title}</strong>
-                  </span>
-                  <span className="project__open" aria-hidden="true">
-                    ＋
-                  </span>
-                </button>
-              ))}
-            </div>
+            {key === "games" ? (
+              <div className="games">
+                {list.map((project, index) => (
+                  <GameCard key={project.key} project={project} flip={index % 2 === 1} onOpen={(start) => onOpen("work", curated.indexOf(project), start)} />
+                ))}
+              </div>
+            ) : (
+              <div className="project-grid is-uniform" onPointerMove={tilt} onPointerOut={untilt}>
+                {list.map((project, index) => (
+                  <button
+                    type="button"
+                    className="project reveal"
+                    key={project.key}
+                    onClick={() => onOpen("work", curated.indexOf(project))}
+                    aria-label={t.work.open(project.title)}
+                    style={{ "--reveal-delay": `${(index % 2) * 110}ms` }}
+                  >
+                    <img
+                      src={project.cover.src}
+                      srcSet={project.cover.srcSet}
+                      sizes="(max-width: 900px) 100vw, 615px"
+                      width={project.cover.width}
+                      height={project.cover.height}
+                      alt={project.cover.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="project__shade" />
+                    <span className="project__shine" aria-hidden="true" />
+                    {project.images.length > 1 && <span className="project__count">{t.work.items(project.images.length)}</span>}
+                    <span className="project__copy">
+                      <small>{project.subtitle}</small>
+                      <strong translate="no">{project.title}</strong>
+                    </span>
+                    <span className="project__open" aria-hidden="true">
+                      ＋
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         );
       })}
@@ -528,13 +699,13 @@ function Recent({ items, onOpen }) {
             {t.recent.text} {updated && t.recent.updated(updated)}
           </p>
         </div>
-        <a className="text-link" href={profileUrl} target="_blank" rel="noreferrer">
+        <a className="button button--ghost button--small" href={profileUrl} target="_blank" rel="noreferrer">
           {t.recent.profile} <Arrow />
         </a>
       </div>
       <div className="recent__grid">
-        {items.map((project, index) => (
-          <button type="button" className="recent-card" key={project.key} onClick={() => onOpen(index)} aria-label={t.recent.card(project.title, project.images.length)}>
+        {items.map((project) => (
+          <button type="button" className="recent-card" key={project.key} onClick={() => onOpen(items.indexOf(project))} aria-label={t.recent.card(project.title, project.images.length)}>
             <img src={project.cover.src} alt={project.cover.alt} loading="lazy" decoding="async" />
             <span className="recent-card__meta">
               <small>
@@ -555,17 +726,33 @@ function About() {
   return (
     <section className="about section" id="sobre" aria-labelledby="about-title">
       <div className="about__intro reveal">
-        <span className="section__index">/ 02</span>
-        <p className="about__kicker">{t.about.kicker}</p>
+        <span className="section__index">02 · {t.about.kicker}</span>
         <h2 id="about-title">
-          {t.about.h2a}
-          <em>{t.about.h2b}</em>
+          {t.about.h2a} <em>{t.about.h2b}</em>
         </h2>
         <p className="about__body">{t.about.body1}</p>
         <p className="about__body">{t.about.body2}</p>
-        <a className="text-link" href={artstation} target="_blank" rel="noreferrer">
+        <a className="button button--ghost" href={artstation} target="_blank" rel="noreferrer">
           {t.about.link} <Arrow />
         </a>
+      </div>
+
+      <div className="toolkit reveal" style={{ "--reveal-delay": "120ms" }}>
+        <h3>{t.about.toolkitTitle}</h3>
+        <dl>
+          {t.about.toolkit.map(({ group, items }) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>
+                <ul className="chips">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="disciplines">
@@ -576,24 +763,6 @@ function About() {
             <p>{text}</p>
           </article>
         ))}
-      </div>
-
-      <div className="toolkit reveal">
-        <h3>{t.about.toolkitTitle}</h3>
-        <dl>
-          {t.about.toolkit.map(({ group, items }) => (
-            <div key={group}>
-              <dt>{group}</dt>
-              <dd>
-                <ul className="chips chips--light">
-                  {items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -606,10 +775,10 @@ function Experience() {
   return (
     <section className="experience section" id="experiencia" aria-labelledby="experience-title">
       <div className="experience__head reveal">
-        <span className="section__index">/ 03</span>
+        <span className="section__index">03 · {t.nav.experience}</span>
         <h2 id="experience-title">{e.title}</h2>
         <p>{e.text}</p>
-        <a className="text-link" href={cvFor(t)} target="_blank" rel="noreferrer">
+        <a className="button button--ghost" href={cvFor(t)} target="_blank" rel="noreferrer">
           {e.resume} <Arrow />
         </a>
       </div>
@@ -692,67 +861,68 @@ function Contact() {
 
   return (
     <section className="contact section" id="contato" aria-labelledby="contact-title">
-      <div className="contact__visual reveal">
-        <img src="/profile/jonatas-araujo.webp" alt={c.portrait} width="600" height="800" loading="lazy" />
-        <span aria-hidden="true">EST. 2025</span>
-      </div>
-      <div className="contact__copy reveal" style={{ "--reveal-delay": "120ms" }}>
-        <span className="section__index">/ 04</span>
-        <p>{c.pre}</p>
-        <h2 id="contact-title">{c.h2}</h2>
-
-        <div className="contact__quick">
-          <span className="contact__quick-label">{c.quickLabel}</span>
-          <div className="contact__quick-row">
-            <a className="button button--whatsapp" href={whatsappLink(c.whatsappText)} target="_blank" rel="noreferrer">
-              <WhatsAppIcon /> {c.whatsapp} <Arrow />
-            </a>
-            <span className="contact__number" translate="no">
-              {whatsapp.display}
-            </span>
-          </div>
-          <span className="contact__or">{c.or}</span>
+      <div className="contact__panel">
+        <div className="contact__visual reveal">
+          <img src="/profile/jonatas-araujo.webp" alt={c.portrait} width="600" height="800" loading="lazy" />
         </div>
+        <div className="contact__copy reveal" style={{ "--reveal-delay": "120ms" }}>
+          <span className="section__index">04 · {t.nav.contact}</span>
+          <p className="contact__pre">{c.pre}</p>
+          <h2 id="contact-title">{c.h2}</h2>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="contact-form__row">
-            <label>
-              <span>{c.name}</span>
-              <input type="text" name="name" autoComplete="name" placeholder={c.namePh} required />
-            </label>
-            <label>
-              <span>{c.email}</span>
-              <input type="email" name="email" autoComplete="email" placeholder={c.emailPh} required />
-            </label>
+          <div className="contact__quick">
+            <span className="contact__quick-label">{c.quickLabel}</span>
+            <div className="contact__quick-row">
+              <a className="button button--whatsapp" href={whatsappLink(c.whatsappText)} target="_blank" rel="noreferrer">
+                <WhatsAppIcon /> {c.whatsapp} <Arrow />
+              </a>
+              <span className="contact__number" translate="no">
+                {whatsapp.display}
+              </span>
+            </div>
+            <span className="contact__or">{c.or}</span>
           </div>
-          <label>
-            <span>{c.message}</span>
-            <textarea name="message" rows="5" placeholder={c.messagePh} required />
-          </label>
-          <input className="contact-form__honey" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />
-          <div className="contact-form__footer">
-            <button className="button button--primary" type="submit" disabled={sendStatus === "sending"}>
-              {sendStatus === "sending" ? c.sending : c.send} <Arrow />
-            </button>
-            <p className={`contact-form__status contact-form__status--${sendStatus}`} role="status">
-              {sendStatus === "success" && c.ok}
-              {sendStatus === "error" && c.fail}
-            </p>
-          </div>
-        </form>
 
-        <div className="contact__resources">
-          <span>{c.resources}</span>
-          <div className="contact__actions">
-            <a className="button button--outline" href={cvPt} target="_blank" rel="noreferrer">
-              {c.cvPt} <Arrow />
-            </a>
-            <a className="button button--outline" href={cvEn} target="_blank" rel="noreferrer">
-              {c.cvEn} <Arrow />
-            </a>
-            <a className="button button--outline" href={artstation} target="_blank" rel="noreferrer">
-              {c.artstation} <Arrow />
-            </a>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form__row">
+              <label>
+                <span>{c.name}</span>
+                <input type="text" name="name" autoComplete="name" placeholder={c.namePh} required />
+              </label>
+              <label>
+                <span>{c.email}</span>
+                <input type="email" name="email" autoComplete="email" placeholder={c.emailPh} required />
+              </label>
+            </div>
+            <label>
+              <span>{c.message}</span>
+              <textarea name="message" rows="5" placeholder={c.messagePh} required />
+            </label>
+            <input className="contact-form__honey" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+            <div className="contact-form__footer">
+              <button className="button button--primary" type="submit" disabled={sendStatus === "sending"}>
+                {sendStatus === "sending" ? c.sending : c.send} <Arrow />
+              </button>
+              <p className={`contact-form__status contact-form__status--${sendStatus}`} role="status">
+                {sendStatus === "success" && c.ok}
+                {sendStatus === "error" && c.fail}
+              </p>
+            </div>
+          </form>
+
+          <div className="contact__resources">
+            <span>{c.resources}</span>
+            <div className="contact__actions">
+              <a className="button button--ghost button--small" href={cvPt} target="_blank" rel="noreferrer">
+                {c.cvPt} <Arrow />
+              </a>
+              <a className="button button--ghost button--small" href={cvEn} target="_blank" rel="noreferrer">
+                {c.cvEn} <Arrow />
+              </a>
+              <a className="button button--ghost button--small" href={artstation} target="_blank" rel="noreferrer">
+                {c.artstation} <Arrow />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -795,11 +965,10 @@ function Home() {
 
   const gallery = useMemo(() => buildGallery(lang), [lang]);
   const items = gallery.curated;
-  const featuredProject = items.find((project) => project.key === "autumnbound");
   const boxItems = box?.list === "recent" ? gallery.recent : items;
 
   useScrollEffects(rootRef, lang);
-  usePauseOffscreen(rootRef, ".hero, .statement, .contact", lang);
+  usePauseOffscreen(rootRef, ".hero, .marquee, .contact", lang);
   useReveal(rootRef, [lang]);
 
   const openBox = useCallback((list, index, start = 0) => setBox({ list, index, start }), []);
@@ -823,28 +992,14 @@ function Home() {
       {/* keyed by language: React remounts the page instead of patching text nodes (safe with browser auto-translate) */}
       <div className="site-content" key={lang}>
         <Header active={active} />
+        <Rail active={active} />
 
         <main id="conteudo" tabIndex="-1">
           <Hero />
-          {featuredProject && (
-            <Featured
-              project={featuredProject}
-              onWatch={() => {
-                const at = featuredProject.images.findIndex((image) => image.video && !image.loop);
-                openBox("work", items.indexOf(featuredProject), Math.max(at, 0));
-              }}
-            />
-          )}
+          <Marquee />
           <Work curated={gallery.curated} recent={gallery.recent} onOpen={openBox} />
           <About />
           <Experience />
-
-          <section className="statement" aria-label="Manifesto">
-            <div className="statement__track" aria-hidden="true">
-              MODEL · DESIGN · LIGHT · TELL STORIES · MODEL · DESIGN · LIGHT · TELL STORIES ·
-            </div>
-          </section>
-
           <Contact />
         </main>
 

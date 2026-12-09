@@ -105,3 +105,9 @@ export const projects = [
 
 // Números do topo (os rótulos estão em copy.hero.stats, na mesma ordem).
 export const stats = [{ value: projects.filter((p) => p.group === "games").length }, { value: 3 }, { value: 2, years: true }, { value: 3 }];
+
+// Faixa de ferramentas logo abaixo do topo (nomes próprios, não traduzidos).
+export const marqueeTools = ["Unreal Engine 5", "Unity", "Roblox", "Autodesk Maya", "Blender", "ZBrush", "Substance 3D Painter", "Level Design", "Game Design", "Blockout", "World Building", "Cinematics"];
+
+// Comparação "antes e depois" do topo: blockout e jogo final do mesmo saguão de Block 406 (chaves do manifesto).
+export const compareImages = { before: "block406/01-apartment-lobby", after: "block406/game/01-lobby" };

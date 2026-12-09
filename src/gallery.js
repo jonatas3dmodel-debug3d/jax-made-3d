@@ -13,7 +13,7 @@ const normalize = (title) =>
 
 const url = (base, width) => `/work/${base}-${width}.webp`;
 
-function localImage(base, alt) {
+export function localImage(base, alt) {
   const info = manifest[base];
   return {
     src: url(base, info.w),

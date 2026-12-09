@@ -47,6 +47,7 @@ export function useScrollEffects(rootRef, version = 0) {
     const reduced = prefersReducedMotion();
     const topbar = root.querySelector(".topbar");
     const progress = root.querySelector(".topbar__progress");
+    const railFill = root.querySelector(".rail__fill");
     const hero = root.querySelector(".hero");
     const aura = root.querySelector(".cursor-aura");
 
@@ -75,7 +76,9 @@ export function useScrollEffects(rootRef, version = 0) {
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
         const y = window.scrollY;
-        if (progress) progress.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, y / scrollable).toFixed(4) : 0})`;
+        const ratio = scrollable > 0 ? Math.min(1, y / scrollable).toFixed(4) : 0;
+        if (progress) progress.style.transform = `scaleX(${ratio})`;
+        if (railFill) railFill.style.transform = `scaleY(${ratio})`;
         if (heroVisible && hero) hero.style.setProperty("--hero-scroll", `${Math.min(y * 0.12, 90)}px`);
         topbar?.classList.toggle("is-scrolled", y > 32);
       });
