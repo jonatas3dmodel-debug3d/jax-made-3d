@@ -36,11 +36,12 @@ import {
   WebGLRenderer,
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { buildDetails } from "./diorama-details.js";
 
 const BLOCKOUT = new Color("#5b6571");
 const BLOCKOUT_DARK = new Color("#3c444e");
 const EDGE = new Color("#03d8ff");
-const TRANSITION_SECONDS = 1.6;
+const TRANSITION_SECONDS = 2.4;
 const AUTO_ROTATE = 0.16; // rad/s
 const DRAG_SPEED = 0.008;
 const CLICK_SLOP = 6; // px a pointer may move and still count as a click
@@ -70,6 +71,20 @@ function jitter(geometry, amount, seed, { keepY = false } = {}) {
   return geometry;
 }
 
+/** Per-face brightness variation (vertex colors), so large flat surfaces read as hand-made low poly. */
+function facet(geometry, seed, min = 0.8) {
+  const flat = geometry.index ? geometry.toNonIndexed() : geometry;
+  const rand = rng(seed);
+  const count = flat.attributes.position.count;
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 3) {
+    const v = min + rand() * (1 - min);
+    colors.fill(v, i * 3, i * 3 + 9);
+  }
+  flat.setAttribute("color", new BufferAttribute(colors, 3));
+  return flat;
+}
+
 const at = (geometry, x, y, z, ry = 0) => {
   if (ry) geometry.rotateY(ry);
   return geometry.translate(x, y, z);
@@ -96,8 +111,8 @@ function pickTier() {
   const nav = navigator;
   const coarse = window.matchMedia?.("(pointer: coarse)").matches;
   const weak = (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4 || nav.connection?.saveData;
-  if (weak || (coarse && window.innerWidth < 900)) return { dpr: 1.25, antialias: false, fireflies: 26 };
-  return { dpr: 1.75, antialias: true, fireflies: 60 };
+  if (weak || (coarse && window.innerWidth < 900)) return { dpr: 1.25, antialias: false, fireflies: 26, grass: 60, flowers: 22, drops: 14 };
+  return { dpr: 1.75, antialias: true, fireflies: 60, grass: 130, flowers: 44, drops: 26 };
 }
 
 /**
@@ -107,8 +122,9 @@ function pickTier() {
 function buildIsland() {
   const group = new Group();
   const parts = [];
-  const add = (geometry, final, delay, options = {}) => {
-    const material = new MeshStandardMaterial({ color: BLOCKOUT.clone(), flatShading: true, roughness: 0.85, metalness: 0 });
+  const add = (source, final, delay, options = {}) => {
+    const geometry = options.facet ? facet(source, options.facet) : source;
+    const material = new MeshStandardMaterial({ color: BLOCKOUT.clone(), flatShading: true, roughness: 0.85, metalness: 0, vertexColors: Boolean(options.facet) });
     const mesh = new Mesh(geometry, material);
     group.add(mesh);
     const edges = new LineSegments(
@@ -132,9 +148,9 @@ function buildIsland() {
   const top = 0.14; // island surface height
 
   // Ground: grass cap, earth band and a rocky cone underneath.
-  add(jitter(new CylinderGeometry(1.55, 1.5, 0.12, 9, 1), 0.08, 3, { keepY: true }).translate(0, top - 0.06, 0), "#3fa37a", 0);
-  add(jitter(new CylinderGeometry(1.5, 1.35, 0.3, 9, 1), 0.1, 4).translate(0, top - 0.27, 0), "#7a5540", 0.05, { dark: true });
-  add(jitter(new ConeGeometry(1.35, 1.45, 9, 2), 0.18, 5).rotateX(Math.PI).translate(0, top - 1.14, 0), "#6d6580", 0.08, { dark: true });
+  add(jitter(new CylinderGeometry(1.55, 1.5, 0.12, 9, 1), 0.08, 3, { keepY: true }).translate(0, top - 0.06, 0), "#46ad80", 0, { facet: 3 });
+  add(jitter(new CylinderGeometry(1.5, 1.35, 0.3, 9, 1), 0.1, 4).translate(0, top - 0.27, 0), "#8a5f45", 0.05, { dark: true, facet: 4 });
+  add(jitter(new ConeGeometry(1.35, 1.45, 9, 2), 0.18, 5).rotateX(Math.PI).translate(0, top - 1.14, 0), "#6d6580", 0.08, { dark: true, facet: 5 });
 
   // Block 406: the apartment block, its roof, water tank and door.
   const bx = -0.38;
@@ -152,8 +168,12 @@ function buildIsland() {
       const y = top + 0.48 + floor * 0.3;
       const front = new BoxGeometry(0.15, 0.16, 0.03).translate(bx - 0.18 + col * 0.36, y, bz + 0.315);
       const side = new BoxGeometry(0.03, 0.16, 0.13).translate(bx + 0.395, y, bz - 0.15 + col * 0.3);
+      const back = new BoxGeometry(0.15, 0.16, 0.03).translate(bx - 0.18 + col * 0.36, y, bz - 0.315);
+      const left = new BoxGeometry(0.03, 0.16, 0.13).translate(bx - 0.395, y, bz - 0.15 + col * 0.3);
       ((floor + col) % 3 === 1 ? cold : warm).push(front);
       (floor === 1 && col === 0 ? cold : warm).push(side);
+      ((floor + col) % 2 === 0 ? warm : cold).push(back);
+      if (floor > 0 || col > 0) (floor === 2 && col === 1 ? cold : warm).push(left);
     }
   }
   add(mergeGeometries(warm), "#ffd27a", 0.42, { emissive: "#ffb43d", emissiveIntensity: 2.2, pop: 0 });
@@ -167,7 +187,7 @@ function buildIsland() {
       jitter(new ConeGeometry(0.22 * scale, 0.38 * scale, 6), 0.04 * scale, seed + 1).translate(x, top + 0.68 * scale, z),
     ]);
     add(trunk, "#5a3d2e", delay, { dark: true });
-    add(foliage, color, delay + 0.04, { pop: 0.12 });
+    add(foliage, color, delay + 0.04, { pop: 0.12, facet: seed });
   };
   tree(0.78, 0.42, 1.1, "#2f8a5c", 11, 0.5);
   tree(1.06, -0.32, 0.85, "#3ba36c", 13, 0.56);
@@ -189,14 +209,14 @@ function buildIsland() {
   ].map(([x, z, r, seed]) => jitter(new DodecahedronGeometry(r, 0), r * 0.35, seed).translate(x, top + r * 0.5, z));
   add(mergeGeometries(rocks), "#7b8191", 0.8);
   add(at(new CylinderGeometry(0.018, 0.026, 0.62, 5), 0.32, top + 0.31, 0.42), "#2a2f38", 0.82, { dark: true });
-  const lampHead = add(at(new OctahedronGeometry(0.06, 0), 0.32, top + 0.66, 0.42), "#ffe39a", 0.86, { emissive: "#ffcf5a", emissiveIntensity: 3, pop: 0.3 });
+  add(at(new OctahedronGeometry(0.06, 0), 0.32, top + 0.66, 0.42), "#ffe39a", 0.86, { emissive: "#ffcf5a", emissiveIntensity: 3, pop: 0.3 });
 
   const triangles = parts.reduce((sum, part) => {
     const g = part.mesh.geometry;
     return sum + (g.index ? g.index.count : g.attributes.position.count) / 3;
   }, 0);
 
-  return { group, parts, lampPosition: lampHead.geometry.boundingSphere?.center ?? new Vector3(0.32, top + 0.66, 0.42), triangles: Math.round(triangles) };
+  return { group, parts, top, bx, bz, lampPosition: new Vector3(0.32, top + 0.66, 0.42), triangles: Math.round(triangles) };
 }
 
 /**
@@ -230,14 +250,16 @@ export function mountDiorama(canvas, { reducedMotion = false, onLife, onReady } 
   const island = buildIsland();
   pivot.add(island.group);
 
+  const glowMap = glowTexture();
+  const details = buildDetails(island.group, { top: island.top, bx: island.bx, bz: island.bz, lamp: island.lampPosition, tier, glowMap });
+
   // Lamp light and glow, both scaled by "life".
-  const lamp = new PointLight("#ffcf5a", 0, 2.6, 2);
+  const lamp = new PointLight("#ffcf5a", 0, 2.2, 2);
   lamp.position.copy(island.lampPosition);
   island.group.add(lamp);
-  const glowMap = glowTexture();
   const lampGlow = new Sprite(new SpriteMaterial({ map: glowMap, color: "#ffcf5a", transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
   lampGlow.position.copy(island.lampPosition);
-  lampGlow.scale.setScalar(0.55);
+  lampGlow.scale.setScalar(0.32);
   island.group.add(lampGlow);
 
   // Fireflies around the island.
@@ -309,9 +331,11 @@ export function mountDiorama(canvas, { reducedMotion = false, onLife, onReady } 
       part.mesh.scale.setScalar(pop);
       part.edges.scale.setScalar(pop);
     }
+    details.apply(lifeClock);
     const life = ease(lifeClock);
-    lamp.intensity = 2.4 * life;
-    lampGlow.material.opacity = 0.9 * life;
+    details.animate(elapsed, life);
+    lamp.intensity = 1.5 * life;
+    lampGlow.material.opacity = 0.6 * life;
     fireflies.material.opacity = life;
     grid.material.opacity = 0.18 * (1 - life);
     grid.visible = life < 0.999;
@@ -366,7 +390,8 @@ export function mountDiorama(canvas, { reducedMotion = false, onLife, onReady } 
         }
         pos.needsUpdate = true;
       }
-      lampGlow.scale.setScalar(0.5 + Math.sin(elapsed * 3) * 0.04);
+      lampGlow.scale.setScalar(0.3 + Math.sin(elapsed * 3) * 0.025);
+      if (lifeClock > 0) details.animate(elapsed, ease(lifeClock));
     }
     render();
     if (animating()) frame = requestAnimationFrame(tick);
@@ -449,7 +474,7 @@ export function mountDiorama(canvas, { reducedMotion = false, onLife, onReady } 
   resize();
   applyLife();
   render();
-  onReady?.({ triangles: island.triangles });
+  onReady?.({ blockout: island.triangles, alive: island.triangles + details.triangles });
   wake();
 
   // First visit: show the blockout for a moment, then bring the island to life on its own.
@@ -480,6 +505,7 @@ export function mountDiorama(canvas, { reducedMotion = false, onLife, onReady } 
         if (m) (Array.isArray(m) ? m : [m]).forEach((mat) => mat.dispose());
       });
       glowMap.dispose();
+      details.dispose();
       renderer.dispose();
     },
   };

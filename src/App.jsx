@@ -306,7 +306,7 @@ function Stage3D() {
   const controller = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | failed
   const [alive, setAlive] = useState(false);
-  const [tris, setTris] = useState(0);
+  const [tris, setTris] = useState(null); // { blockout, alive }
   const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
 
   useEffect(() => {
@@ -322,7 +322,7 @@ function Stage3D() {
           if (cancelled || !canvasRef.current) return;
           controller.current = mountDiorama(canvasRef.current, {
             reducedMotion: prefersReducedMotion(),
-            onReady: ({ triangles }) => setTris(triangles),
+            onReady: setTris,
             onLife: (on, auto) => {
               setAlive(on);
               if (!auto) (on ? sfx.life : sfx.blockout)();
@@ -359,7 +359,7 @@ function Stage3D() {
         <span>
           <b aria-hidden="true">⟲</b> {coarse ? c.hintTouch : c.hint}
         </span>
-        {tris > 0 && <span translate="no">{c.tris(tris)}</span>}
+        {tris && <span translate="no">{c.tris((alive ? tris.alive : tris.blockout).toLocaleString(t.htmlLang))}</span>}
       </figcaption>
     </figure>
   );
