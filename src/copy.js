@@ -21,6 +21,9 @@ const pt = {
     cta: "Vamos conversar",
     open: "Abrir menu",
     close: "Fechar menu",
+    sound: "Som",
+    soundOn: "Desligar os sons da página",
+    soundOff: "Ligar os sons da página",
   },
   lang: { label: "Idioma", pt: "Português", en: "English" },
   hero: {
@@ -49,16 +52,30 @@ const pt = {
     altBefore: "Blockout do saguão do prédio na Unreal Engine, com mobiliário roxo e personagens de teste",
     altAfter: "O mesmo saguão no jogo final, com tijolos aparentes, sofás e luz baixa em visual retrô",
   },
+  stage: {
+    label: "Cena 3D interativa: uma ilha low poly que começa como blockout e ganha vida",
+    hint: "Arraste para girar, clique para dar vida",
+    hintTouch: "Deslize para girar, toque para dar vida",
+    toLife: "Dar vida",
+    toBlockout: "Ver o blockout",
+    blockout: "Blockout",
+    alive: "Mundo vivo",
+    tris: (n) => `Modelo low poly, ${n} triângulos`,
+  },
   marquee: "Ferramentas e disciplinas",
   games: {
     gallery: (n) => `Ver galeria (${n})`,
     roleLabel: "Meu papel",
     watch: "Ver o passo a passo",
+    result: "Resultado",
     cards: {
       autumnbound: {
         kicker: "Game jam · thatgamejam #02",
-        badge: "Último lançamento",
-        tagline: "Uma floresta presa num outono eterno, e só as estações a trazem de volta.",
+        badge: "Jam em andamento",
+        tone: "live",
+        tagline: "Toda estação muda o mundo. Toda escolha muda o seu caminho.",
+        story: "A floresta está presa num outono sem fim. Você é Aster, a última folha da Grande Árvore, e pode trocar entre as quatro estações quando quiser, até no meio do pulo. Leia o mundo, escolha a estação certa e atravesse três atos para trazer a vida de volta.",
+        result: { icon: "⏳", text: "Enviado à thatgamejam #02, com 514 jogos na disputa. Votação até 12/12; resultado em 22/12/2026.", url: "https://itch.io/jam/thatgamejam02", link: "Ver a game jam" },
         features: [
           ["Quatro estações", "Troque de estação na hora, até no ar: cada uma muda o cenário e abre um caminho."],
           ["Sem combate", "Puzzles de plataforma em três atos, de 10 a 15 minutos."],
@@ -67,9 +84,11 @@ const pt = {
         ],
       },
       block406: {
-        kicker: "Game jam · Terror psicológico",
+        kicker: "Game jam · Scream Jam 2025",
         badge: "Versão alfa",
         tagline: "Um prédio em quarentena, corredores vazios e o isolamento como atmosfera.",
+        story: "Terror psicológico em estilo retrô, com controles de tanque, numa equipe de quatro pessoas. Comecei pelo blockout, testando fluxo, objetivos e ritmo de exploração, e só depois a arte final entrou. Arraste a imagem ao lado para ver as duas fases do mesmo saguão.",
+        result: { icon: "📋", text: "#317 em História entre 930 jogos na Scream Jam 2025.", url: "https://itch.io/jam/scream-jam-2025/rate/3965911", link: "Ver a avaliação" },
         features: [
           ["Terror retrô", "Inspirado em Silent Hill e Resident Evil."],
           ["Do blockout à arte", "As capturas mostram o jogo e o blockout que veio antes."],
@@ -79,19 +98,23 @@ const pt = {
       },
       god: {
         kicker: "Game jam · 1-Bit Jam 15",
-        badge: "13º de 78",
-        tagline: "Um deus esquecido tem sete dias para reconstruir uma civilização perdida.",
+        badge: "Top 15 na jam",
+        tone: "gold",
+        tagline: "Uma estratégia sobre fé, sacrifício e memória.",
+        story: "Você é um deus esquecido que desperta para reconstruir uma civilização perdida em sete dias. Reúna recursos, guie seu povo e encare as consequências de cada escolha divina: tudo tem um preço, e ser lembrado pode custar mais do que você espera.",
+        result: { icon: "🏆", text: "#13 geral entre 77 jogos na 1-Bit Jam 15, com #12 em Som e #17 em Arte e em Originalidade.", url: "https://itch.io/jam/1-bit-jam-15/rate/5272210", link: "Ver resultado da jam" },
         features: [
           ["Sete dias", "Reúna recursos, guie seu povo e sobreviva sete noites."],
           ["Tudo tem um preço", "Cada milagre e cada pedido cobra uma escolha difícil."],
           ["1-bit no navegador", "Estratégia narrativa em pixel art, jogável no itch.io."],
-          ["Resultado", "13º lugar geral; #12 em Som e #17 em Arte e em Originalidade."],
+          ["Tema da jam", "Feito para o tema \"Everything Has a Price\": toda escolha cobra algo."],
         ],
       },
       cristal: {
         kicker: "Jogo mobile · Roguelite",
         badge: "Google Play",
         tagline: "O Cristal se partiu e os mortos despertaram: sobreviva às hordas por 10 minutos.",
+        story: "Os fragmentos do Cristal despertaram os mortos. Escolha um herói e sobreviva às hordas, montando sua build a cada nível com cartas, sinergias e fusões de habilidades, em cinco regiões, cada uma com o seu chefe.",
         features: [
           ["8 heróis", "Cada um com as suas próprias habilidades."],
           ["5 regiões", "Cada região termina com um chefe."],
@@ -308,7 +331,7 @@ const pt = {
       subtitle: "Jogo · Game jam · HTML5",
       role: "Game design e base da história",
       description:
-        "Jogo de estratégia narrativo em 1-bit sobre fé, sacrifício e memória: um deus esquecido desperta para reconstruir uma civilização perdida em sete dias. Reúna recursos, guie seu povo e encare as consequências de cada escolha divina. Tudo tem um preço, e ser lembrado pode custar mais do que você espera. Jogável no navegador, publicado no itch.io. Fui responsável pelo game design e criei a base principal da história. Ficou em 13º lugar entre 78 inscritos na 1-Bit Jam 15 (#12 em Som, #17 em Arte e em Originalidade). A página do jogo declara uso de IA como apoio no código e nos gráficos.",
+        "Jogo de estratégia narrativo em 1-bit sobre fé, sacrifício e memória: um deus esquecido desperta para reconstruir uma civilização perdida em sete dias. Reúna recursos, guie seu povo e encare as consequências de cada escolha divina. Tudo tem um preço, e ser lembrado pode custar mais do que você espera. Jogável no navegador, publicado no itch.io. Fui responsável pelo game design e criei a base principal da história. Ficou em 13º lugar geral entre os 77 jogos da 1-Bit Jam 15 (#12 em Som, #17 em Arte e em Originalidade). A página do jogo declara uso de IA como apoio no código e nos gráficos.",
       tags: ["1-bit", "Pixel art", "Estratégia", "Narrativo", "Game jam", "HTML5"],
       alts: [
         "Vila em visão isométrica de dia, com uma pirâmide ao centro, o deus no topo e o painel de recursos à esquerda",
@@ -389,6 +412,9 @@ const en = {
     cta: "Let's talk",
     open: "Open menu",
     close: "Close menu",
+    sound: "Sound",
+    soundOn: "Turn page sounds off",
+    soundOff: "Turn page sounds on",
   },
   lang: { label: "Language", pt: "Português", en: "English" },
   hero: {
@@ -417,16 +443,30 @@ const en = {
     altBefore: "Blockout of the building lobby in Unreal Engine, with purple furniture and test characters",
     altAfter: "The same lobby in the final game, with exposed brick, sofas and low light in a retro look",
   },
+  stage: {
+    label: "Interactive 3D scene: a low poly island that starts as a blockout and comes to life",
+    hint: "Drag to rotate, click to bring it to life",
+    hintTouch: "Swipe to rotate, tap to bring it to life",
+    toLife: "Bring to life",
+    toBlockout: "See the blockout",
+    blockout: "Blockout",
+    alive: "Alive",
+    tris: (n) => `Low poly model, ${n} triangles`,
+  },
   marquee: "Tools and disciplines",
   games: {
     gallery: (n) => `View gallery (${n})`,
     roleLabel: "My role",
     watch: "Watch the walkthrough",
+    result: "Result",
     cards: {
       autumnbound: {
         kicker: "Game jam · thatgamejam #02",
-        badge: "Latest release",
-        tagline: "A forest stuck in an endless autumn, and only the seasons can bring it back.",
+        badge: "Jam in progress",
+        tone: "live",
+        tagline: "Every season changes the world. Every choice changes your path.",
+        story: "The forest is stuck in an endless autumn. You are Aster, the last leaf of the Great Tree, and you can shift between the four seasons whenever you want, even mid-jump. Read the world, pick the right season and cross three acts to bring life back.",
+        result: { icon: "⏳", text: "Submitted to thatgamejam #02, with 514 games competing. Voting until Dec 12; results on Dec 22, 2026.", url: "https://itch.io/jam/thatgamejam02", link: "See the game jam" },
         features: [
           ["Four seasons", "Shift seasons instantly, even in mid-air: each one changes the level and opens a path."],
           ["No combat", "Platforming puzzles in three acts, 10 to 15 minutes."],
@@ -435,9 +475,11 @@ const en = {
         ],
       },
       block406: {
-        kicker: "Game jam · Psychological horror",
+        kicker: "Game jam · Scream Jam 2025",
         badge: "Alpha version",
         tagline: "A building under quarantine, empty hallways and isolation as atmosphere.",
+        story: "Retro psychological horror with tank controls, made by a team of four. I started with the blockout, testing flow, objectives and exploration pace, and only then did the final art come in. Drag the image to see both stages of the same lobby.",
+        result: { icon: "📋", text: "#317 in Story out of 930 games in Scream Jam 2025.", url: "https://itch.io/jam/scream-jam-2025/rate/3965911", link: "See the ratings" },
         features: [
           ["Retro horror", "Inspired by Silent Hill and Resident Evil."],
           ["From blockout to art", "The captures show the game and the blockout that came before it."],
@@ -447,19 +489,23 @@ const en = {
       },
       god: {
         kicker: "Game jam · 1-Bit Jam 15",
-        badge: "13th of 78",
-        tagline: "A forgotten god has seven days to rebuild a lost civilization.",
+        badge: "Top 15 in the jam",
+        tone: "gold",
+        tagline: "A strategy game about faith, sacrifice and remembrance.",
+        story: "You are a forgotten god who awakens to rebuild a lost civilization in seven days. Gather resources, guide your people and face the consequences of every divine choice: everything has a price, and being remembered may cost more than you expect.",
+        result: { icon: "🏆", text: "#13 overall out of 77 games in 1-Bit Jam 15, with #12 in Sound and #17 in Art and in Originality.", url: "https://itch.io/jam/1-bit-jam-15/rate/5272210", link: "See the jam results" },
         features: [
           ["Seven days", "Gather resources, guide your people and survive seven nights."],
           ["Everything has a price", "Every miracle and every request demands a hard choice."],
           ["1-bit in the browser", "Pixel-art narrative strategy, playable on itch.io."],
-          ["Result", "13th overall; #12 in Sound and #17 in Art and in Originality."],
+          ["Jam theme", "Made for the theme \"Everything Has a Price\": every choice costs something."],
         ],
       },
       cristal: {
         kicker: "Mobile game · Roguelite",
         badge: "Google Play",
         tagline: "The Crystal shattered and the dead awoke: survive the hordes for 10 minutes.",
+        story: "The Crystal's shards woke the dead. Pick a hero and survive the hordes, building your loadout every level with cards, synergies and skill fusions, across five regions, each with its own boss.",
         features: [
           ["8 heroes", "Each with their own abilities."],
           ["5 regions", "Each region ends with a boss."],
@@ -676,7 +722,7 @@ const en = {
       subtitle: "Game · Game jam · HTML5",
       role: "Game design and the core of the story",
       description:
-        "A 1-bit narrative strategy game about faith, sacrifice and remembrance: a forgotten god awakens to rebuild a lost civilization over seven days. Gather resources, guide your people and face the consequences of every divine choice. Everything has a price, and being remembered may cost more than you expect. Playable in the browser, published on itch.io. I was responsible for the game design and created the core of the story. It ranked 13th out of 78 entries in 1-Bit Jam 15 (#12 in Sound, #17 in Art and in Originality). The game page discloses AI assistance with code and graphics.",
+        "A 1-bit narrative strategy game about faith, sacrifice and remembrance: a forgotten god awakens to rebuild a lost civilization over seven days. Gather resources, guide your people and face the consequences of every divine choice. Everything has a price, and being remembered may cost more than you expect. Playable in the browser, published on itch.io. I was responsible for the game design and created the core of the story. It ranked 13th overall out of the 77 games in 1-Bit Jam 15 (#12 in Sound, #17 in Art and in Originality). The game page discloses AI assistance with code and graphics.",
       tags: ["1-bit", "Pixel art", "Strategy", "Narrative", "Game jam", "HTML5"],
       alts: [
         "Isometric daytime village with a pyramid in the center, the god on top and the resource panel on the left",

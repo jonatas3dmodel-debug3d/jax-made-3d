@@ -575,3 +575,93 @@ footer a:hover { color: var(--cyan); }
   .project img, .button, .text-link, .disciplines article, .cards article, .recent-card, .recent-card img, .game__main img, .game__thumbs button, .lightbox__thumbs button, .topbar__nav > a, .topbar__nav, .topbar__burger span, .rail i, .rail__label { transition: none; }
   .cursor-aura { display: none; }
 }
+
+/* ============================================================================================ */
+/* v2: 3D stage, sound toggle, jam results, pointer glow                                       */
+/* ============================================================================================ */
+
+/* Sound switch in the header */
+.sound { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(10,15,19,.55); cursor: pointer; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #aab6bb; transition: color .25s ease, border-color .25s ease, background .25s ease; }
+.sound:hover { color: var(--cyan); border-color: rgba(3,216,255,.4); }
+.sound.is-on { color: var(--cyan); border-color: rgba(3,216,255,.5); background: rgba(3,216,255,.08); }
+.sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.sound__bars i { width: 2px; height: 4px; border-radius: 2px; background: currentColor; transition: height .3s ease; }
+.sound.is-on .sound__bars i { animation: eq 1s ease-in-out infinite alternate; }
+.sound.is-on .sound__bars i:nth-child(2) { animation-delay: -.4s; }
+.sound.is-on .sound__bars i:nth-child(3) { animation-delay: -.7s; }
+.sound.is-on .sound__bars i:nth-child(4) { animation-delay: -.2s; }
+@keyframes eq { from { height: 3px; } to { height: 14px; } }
+
+/* Hero 3D stage */
+.stage { position: relative; margin: 0; opacity: 0; transform: translateY(30px) scale(.98); transition: opacity 1.1s var(--ease-out) .35s, transform 1.2s var(--ease-out) .35s; }
+.is-loaded .stage { opacity: 1; transform: none; }
+.stage__frame { position: relative; aspect-ratio: 1 / .86; overflow: hidden; border: 1px solid var(--line-2); border-radius: calc(var(--radius) + 6px); background: radial-gradient(ellipse at 50% 38%, rgba(3,216,255,.16), transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(139,123,255,.22), transparent 60%), linear-gradient(180deg, #0b1218, #070b0f); box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 80px rgba(3,216,255,.06); transition: background .9s ease; }
+.stage.is-alive .stage__frame { background: radial-gradient(ellipse at 50% 38%, rgba(255,207,90,.14), transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(139,123,255,.26), transparent 60%), linear-gradient(180deg, #0c1420, #070b0f); }
+.stage__frame::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: linear-gradient(rgba(3,216,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(3,216,255,.07) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at 50% 50%, #000 20%, transparent 72%); transition: opacity .9s ease; }
+.stage.is-alive .stage__frame::before { opacity: 0; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity .8s ease; }
+.stage.is-ready .stage__canvas { opacity: 1; }
+.stage__canvas.is-grabbing { cursor: grabbing; }
+.stage__state { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(5,9,12,.7); border: 1px solid var(--line-2); backdrop-filter: blur(8px); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-soft); pointer-events: none; }
+.stage__state i { width: 7px; height: 7px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); transition: background .5s, box-shadow .5s, border-radius .5s; }
+.stage.is-alive .stage__state { color: #ffe39a; }
+.stage.is-alive .stage__state i { border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.stage__toggle { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid rgba(3,216,255,.45); border-radius: 999px; background: rgba(5,9,12,.72); backdrop-filter: blur(8px); cursor: pointer; font-size: 13px; font-weight: 600; color: var(--paper); transition: background .25s ease, border-color .25s ease, color .25s ease, transform .35s var(--ease-out); }
+.stage__toggle:hover { background: var(--cyan); border-color: var(--cyan); color: #001014; transform: translateY(-2px); }
+.stage__toggle span { color: var(--gold); transition: transform .6s var(--ease-out); }
+.stage__toggle:hover span { color: inherit; transform: rotate(180deg); }
+.stage__toggle:disabled { opacity: 0; pointer-events: none; }
+.stage__corner { position: absolute; width: 22px; height: 22px; border-color: rgba(3,216,255,.6); border-style: solid; pointer-events: none; }
+.stage__corner--tl { top: 10px; right: 10px; border-width: 1px 1px 0 0; border-top-right-radius: 8px; }
+.stage__corner--br { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; border-bottom-left-radius: 8px; }
+.stage figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 14px; font-size: 12px; color: #8a979e; }
+.stage figcaption b { color: var(--cyan); font-weight: 600; }
+
+/* Block 406 before/after inside its game card */
+.compare--card { opacity: 1; transform: none; transition: none; }
+.compare--card .compare__stage { box-shadow: none; }
+
+/* Badge tones */
+.badge--neutral { background: rgba(255,255,255,.08); color: #dbe4e8; border: 1px solid var(--line-2); }
+.badge--live { background: rgba(3,216,255,.12); color: var(--cyan-soft); border: 1px solid rgba(3,216,255,.45); }
+.badge--live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse-dot 1.8s ease-in-out infinite; }
+.badge--gold { box-shadow: 0 0 22px rgba(255,207,90,.35); }
+
+/* Game story and jam result */
+.game__story { margin: 12px 0 0; color: #9eabb1; font-size: 15px; line-height: 1.7; }
+.game__result { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 0; padding: 13px 15px; border: 1px dashed var(--line-2); border-radius: var(--radius-sm); color: #c4ced3; font-size: 14px; line-height: 1.55; }
+.game__result.is-gold { border-color: rgba(255,207,90,.45); background: linear-gradient(90deg, rgba(255,207,90,.08), transparent 70%); }
+.game__result-icon { flex: none; font-size: 16px; line-height: 1.35; }
+.game__result a { display: inline-flex; gap: 4px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
+.game__result a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Light that follows the pointer along the edge of cards (useInterfaceFx sets --mx/--my) */
+.game, .toolkit { position: relative; }
+.game::after, .disciplines article::after, .toolkit::after, .contact__panel::after, .timeline > li::after, .stage__frame::after {
+  content: ""; position: absolute; inset: -1px; z-index: 3; padding: 1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(3,216,255,.85), rgba(139,123,255,.4) 45%, transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity .45s ease;
+}
+.game:hover::after, .disciplines article:hover::after, .toolkit:hover::after, .contact__panel:hover::after, .timeline > li:hover::after, .stage__frame:hover::after { opacity: 1; }
+
+@media (max-width: 980px) {
+  .stage__frame { aspect-ratio: 1 / .8; }
+}
+@media (max-width: 620px) {
+  .sound { padding: 0 10px; }
+  .sound__label { display: none; }
+  .stage__frame { aspect-ratio: 1 / .92; }
+  .stage__toggle { right: 12px; bottom: 12px; min-height: 38px; padding: 0 13px; font-size: 12px; }
+  .stage__state { top: 12px; left: 12px; }
+  .game__result { font-size: 13px; }
+}
+@media (pointer: coarse) {
+  .game::after, .disciplines article::after, .toolkit::after, .contact__panel::after, .timeline > li::after, .stage__frame::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage, .stage__canvas { opacity: 1; transform: none; transition: none; }
+  .sound.is-on .sound__bars i, .badge--live::before { animation: none; }
+  .sound.is-on .sound__bars i { height: 10px; }
+}

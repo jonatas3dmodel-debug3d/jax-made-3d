@@ -5,6 +5,7 @@ import { artstation, compareImages, email, groupKeys, marqueeTools, stats, whats
 import { buildGallery, localImage } from "./gallery.js";
 import { CountUp, prefersReducedMotion, usePauseOffscreen, useReveal, useScrollEffects, useScrollSpy } from "./hooks.jsx";
 import { LangProvider, useLang } from "./i18n.jsx";
+import { isSoundOn, onSoundChange, setSound, sfx } from "./sfx.js";
 import { loadVisitors } from "./visitors.js";
 
 const contactEndpoint = `https://formsubmit.co/ajax/${email}`;
@@ -60,6 +61,34 @@ function LangSwitch() {
   );
 }
 
+/** Header switch for the synthesized interface sounds (src/sfx.js). Off until the visitor turns it on. */
+function SoundToggle() {
+  const { t } = useLang();
+  const [on, setOn] = useState(isSoundOn);
+  useEffect(() => onSoundChange(setOn), []);
+  return (
+    <button
+      type="button"
+      className={`sound${on ? " is-on" : ""}`}
+      aria-pressed={on}
+      aria-label={on ? t.nav.soundOn : t.nav.soundOff}
+      data-nosfx
+      onClick={() => {
+        setSound(!on);
+        if (!on) sfx.toggleOn();
+      }}
+    >
+      <span className="sound__bars" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="sound__label">{t.nav.sound}</span>
+    </button>
+  );
+}
+
 function Header({ active }) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
@@ -103,6 +132,7 @@ function Header({ active }) {
       </nav>
 
       <div className="topbar__actions">
+        <SoundToggle />
         <LangSwitch />
         <a className="button button--primary button--small topbar__cta" href="#contato">
           {t.nav.cta}
@@ -183,7 +213,7 @@ function Visitors() {
 
 /* -------------------------------------------------------------------------------------------- */
 /** Before/after of the same Block 406 room: drag (or use the arrow keys) to wipe from the blockout to the final game. */
-function Compare() {
+function Compare({ inCard = false }) {
   const { t } = useLang();
   const c = t.compare;
   const before = useMemo(() => localImage(compareImages.before, c.altBefore), [c]);
@@ -191,11 +221,20 @@ function Compare() {
   const [pos, setPos] = useState(50);
   const touched = useRef(false);
 
-  // One gentle sweep after load, so visitors notice it can be dragged. Stops as soon as someone touches it.
+  // One gentle sweep once it is on screen, so visitors notice it can be dragged. Stops as soon as someone touches it.
+  const figureRef = useRef(null);
+  const [seen, setSeen] = useState(false);
   useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+    const node = figureRef.current;
+    if (!node || !("IntersectionObserver" in window)) return setSeen(true);
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setSeen(true), { threshold: 0.5 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen || prefersReducedMotion()) return undefined;
     let frame = 0;
-    const start = performance.now() + 1600;
+    const start = performance.now() + (inCard ? 400 : 1600);
     const duration = 2600;
     const tick = (now) => {
       if (touched.current) return;
@@ -209,17 +248,17 @@ function Compare() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [seen, inCard]);
 
   const grab = () => {
     touched.current = true;
   };
 
   return (
-    <figure className="compare" style={{ "--pos": `${pos}%` }}>
+    <figure ref={figureRef} className={`compare${inCard ? " compare--card" : ""}`} style={{ "--pos": `${pos}%` }}>
       <div className="compare__stage">
-        <img className="compare__img" src={after.src} srcSet={after.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={after.width} height={after.height} alt={after.alt} fetchPriority="high" decoding="async" />
-        <img className="compare__img compare__img--before" src={before.src} srcSet={before.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={before.width} height={before.height} alt={before.alt} decoding="async" />
+        <img className="compare__img" src={after.src} srcSet={after.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={after.width} height={after.height} alt={after.alt} loading={inCard ? "lazy" : undefined} decoding="async" />
+        <img className="compare__img compare__img--before" src={before.src} srcSet={before.srcSet} sizes="(max-width: 900px) 92vw, 46vw" width={before.width} height={before.height} alt={before.alt} loading={inCard ? "lazy" : undefined} decoding="async" />
         <span className="compare__tag compare__tag--before" aria-hidden="true">
           {c.before}
         </span>
@@ -242,6 +281,7 @@ function Compare() {
           onChange={(event) => {
             grab();
             setPos(Number(event.target.value));
+            sfx.tick();
           }}
         />
       </div>
@@ -250,6 +290,76 @@ function Compare() {
           <b aria-hidden="true">↔</b> {c.hint}
         </span>
         <span translate="no">{c.caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * The hero's 3D island (src/diorama.js, three.js). Loaded after the page is idle so it never delays the first paint;
+ * without WebGL it falls back to the Block 406 before/after slider.
+ */
+function Stage3D() {
+  const { t } = useLang();
+  const c = t.stage;
+  const canvasRef = useRef(null);
+  const controller = useRef(null);
+  const [status, setStatus] = useState("loading"); // loading | ready | failed
+  const [alive, setAlive] = useState(false);
+  const [tris, setTris] = useState(0);
+  const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+
+  useEffect(() => {
+    let cancelled = false;
+    const probe = document.createElement("canvas");
+    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) {
+      setStatus("failed");
+      return undefined;
+    }
+    const start = () =>
+      import("./diorama.js")
+        .then(({ mountDiorama }) => {
+          if (cancelled || !canvasRef.current) return;
+          controller.current = mountDiorama(canvasRef.current, {
+            reducedMotion: prefersReducedMotion(),
+            onReady: ({ triangles }) => setTris(triangles),
+            onLife: (on, auto) => {
+              setAlive(on);
+              if (!auto) (on ? sfx.life : sfx.blockout)();
+            },
+          });
+          setStatus("ready");
+        })
+        .catch(() => !cancelled && setStatus("failed"));
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 300);
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      controller.current?.dispose();
+      controller.current = null;
+    };
+  }, []);
+
+  if (status === "failed") return <Compare />;
+  return (
+    <figure className={`stage${status === "ready" ? " is-ready" : ""}${alive ? " is-alive" : ""}`} aria-label={c.label}>
+      <div className="stage__frame">
+        <canvas ref={canvasRef} className="stage__canvas" aria-hidden="true" />
+        <span className="stage__state" aria-live="polite">
+          <i aria-hidden="true" /> {alive ? c.alive : c.blockout}
+        </span>
+        <button type="button" className="stage__toggle" data-nosfx onClick={() => controller.current?.toggle()} disabled={status !== "ready"}>
+          {alive ? c.toBlockout : c.toLife} <span aria-hidden="true">✦</span>
+        </button>
+        <span className="stage__corner stage__corner--tl" aria-hidden="true" />
+        <span className="stage__corner stage__corner--br" aria-hidden="true" />
+      </div>
+      <figcaption>
+        <span>
+          <b aria-hidden="true">⟲</b> {coarse ? c.hintTouch : c.hint}
+        </span>
+        {tris > 0 && <span translate="no">{c.tris(tris)}</span>}
       </figcaption>
     </figure>
   );
@@ -290,7 +400,7 @@ function Hero() {
             </a>
           </div>
         </div>
-        <Compare />
+        <Stage3D />
       </div>
 
       <div className="hero__bar">
@@ -516,9 +626,10 @@ function GameCard({ project, flip, onOpen }) {
         <span className="game__kicker">{card.kicker}</span>
         <h4 id={`game-${project.key}`}>
           <span translate="no">{project.title}</span>
-          <em className="badge">{card.badge}</em>
+          <em className={`badge${card.tone ? ` badge--${card.tone}` : " badge--neutral"}`}>{card.badge}</em>
         </h4>
         <p className="game__tagline">{card.tagline}</p>
+        {card.story && <p className="game__story">{card.story}</p>}
         <dl className="game__features">
           {card.features.map(([label, text]) => (
             <div key={label}>
@@ -527,6 +638,20 @@ function GameCard({ project, flip, onOpen }) {
             </div>
           ))}
         </dl>
+        {card.result && (
+          <p className={`game__result${card.tone === "gold" ? " is-gold" : ""}`}>
+            <span className="game__result-icon" aria-hidden="true">
+              {card.result.icon}
+            </span>
+            <span>
+              <span className="sr-only">{g.result}: </span>
+              {card.result.text}{" "}
+              <a href={card.result.url} target="_blank" rel="noreferrer">
+                {card.result.link} <Arrow />
+              </a>
+            </span>
+          </p>
+        )}
         {project.role && (
           <p className="game__role">
             <span>{g.roleLabel}</span> {project.role}
@@ -555,6 +680,9 @@ function GameCard({ project, flip, onOpen }) {
       </div>
 
       <div className="game__media">
+        {project.key === "block406" ? (
+          <Compare inCard />
+        ) : (
         <button type="button" className="game__main" onClick={() => onOpen(Math.max(mainIndex, 0))} aria-label={t.work.open(project.title)}>
           {loop ? (
             <video ref={videoRef} src={loop.video} poster={loop.poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
@@ -565,6 +693,7 @@ function GameCard({ project, flip, onOpen }) {
             ＋
           </span>
         </button>
+        )}
         {thumbs.length > 0 && (
           <ul className="game__thumbs">
             {thumbs.map(({ image, index }) => (
@@ -957,6 +1086,58 @@ function Footer() {
 }
 
 /* -------------------------------------------------------------------------------------------- */
+const GLOW_SELECTOR = ".game, .disciplines article, .toolkit, .contact__panel, .timeline li, .stage__frame";
+const SOUND_SELECTOR = "a[href], button, input[type=range], .project";
+
+/**
+ * Page-wide interface effects with two delegated listeners: a light that follows the pointer inside cards
+ * (CSS --mx/--my) and the hover/click sounds. Mouse only; nothing runs on touch.
+ */
+function useInterfaceFx(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    let lastSound = null;
+    let frame = 0;
+    let pending = null;
+
+    const onMove = (event) => {
+      if (event.pointerType !== "mouse") return;
+      pending = event;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const card = pending.target.closest?.(GLOW_SELECTOR);
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${pending.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${pending.clientY - rect.top}px`);
+        }
+      });
+    };
+    const onOver = (event) => {
+      if (event.pointerType !== "mouse") return;
+      const target = event.target.closest?.(SOUND_SELECTOR);
+      if (target && target !== lastSound && !target.closest("[data-nosfx]")) sfx.hover();
+      lastSound = target;
+    };
+    const onClick = (event) => {
+      const target = event.target.closest?.("a[href], button");
+      if (target && !target.closest("[data-nosfx]")) sfx.click();
+    };
+
+    root.addEventListener("pointermove", onMove, { passive: true });
+    root.addEventListener("pointerover", onOver, { passive: true });
+    root.addEventListener("click", onClick, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerover", onOver);
+      root.removeEventListener("click", onClick, true);
+    };
+  }, [rootRef]);
+}
+
 function Home() {
   const { lang, t } = useLang();
   const rootRef = useRef(null);
@@ -971,7 +1152,12 @@ function Home() {
   usePauseOffscreen(rootRef, ".hero, .marquee, .contact", lang);
   useReveal(rootRef, [lang]);
 
-  const openBox = useCallback((list, index, start = 0) => setBox({ list, index, start }), []);
+  useInterfaceFx(rootRef);
+
+  const openBox = useCallback((list, index, start = 0) => {
+    sfx.open();
+    setBox({ list, index, start });
+  }, []);
   const changeProject = useCallback(
     (direction) =>
       setBox((current) => {
@@ -980,7 +1166,10 @@ function Home() {
       }),
     [gallery, items],
   );
-  const closeLightbox = useCallback(() => setBox(null), []);
+  const closeLightbox = useCallback(() => {
+    sfx.close();
+    setBox(null);
+  }, []);
 
   return (
     <div className="site-shell" ref={rootRef}>
