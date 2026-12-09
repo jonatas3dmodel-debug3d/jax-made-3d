@@ -665,3 +665,38 @@ footer a:hover { color: var(--cyan); }
   .sound.is-on .sound__bars i, .badge--live::before { animation: none; }
   .sound.is-on .sound__bars i { height: 10px; }
 }
+
+/* Featured creature with on-demand 3D viewer (CreatureFeature + src/creature-viewer.js) */
+.creature { margin-bottom: 22px; }
+.creature__stage { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--radius); background: radial-gradient(ellipse 70% 60% at 50% 58%, rgba(127,216,255,.16), rgba(139,123,255,.07) 45%, transparent 75%), #05080a; }
+.creature__stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; background-image: linear-gradient(rgba(3,216,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(3,216,255,.06) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at 50% 70%, #000 15%, transparent 70%); }
+.creature__poster { position: absolute; inset: 6% 6% 8%; width: 88%; height: 86%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); transition: opacity .6s ease, transform 1s var(--ease-out); }
+.creature:hover .creature__stage.is-idle .creature__poster { transform: scale(1.03) rotate(-.6deg); }
+.creature__stage.is-ready .creature__poster { opacity: 0; }
+.creature__stage.is-loading .creature__poster { opacity: .45; filter: blur(2px) drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+.creature__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; opacity: 0; transition: opacity .7s ease; }
+.creature__canvas:active { cursor: grabbing; }
+.creature__stage.is-ready .creature__canvas { opacity: 1; }
+.creature__open, .creature__close { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(3,216,255,.5); border-radius: 999px; background: rgba(5,9,12,.74); backdrop-filter: blur(8px); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--paper); transition: background .25s ease, border-color .25s ease, color .25s ease, transform .35s var(--ease-out); }
+.creature__open { left: 50%; bottom: 20px; transform: translateX(-50%); }
+.creature__open span { color: var(--cyan); transition: transform .6s var(--ease-out), color .25s; }
+.creature__open small { padding-left: 9px; border-left: 1px solid var(--line-2); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: #8a979e; transition: color .25s, border-color .25s; }
+.creature__open:hover { background: var(--cyan); border-color: var(--cyan); color: #001014; transform: translateX(-50%) translateY(-2px); }
+.creature__open:hover span, .creature__open:hover small { color: inherit; border-color: rgba(0,16,20,.3); }
+.creature__open:hover span { transform: rotate(180deg); }
+.creature__close { top: 14px; right: 14px; min-height: 38px; padding: 0 14px; font-size: 12px; }
+.creature__close:hover { background: var(--paper); border-color: var(--paper); color: #001014; }
+.creature__progress { position: absolute; left: 50%; bottom: 22px; z-index: 2; display: grid; gap: 8px; width: min(260px, 70%); transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--cyan-soft); text-align: center; }
+.creature__progress i { display: block; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--cyan) var(--p, 0%), rgba(255,255,255,.1) var(--p, 0%)); transition: background .2s linear; }
+.creature__error { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; padding: 12px 14px; border: 1px solid rgba(255,120,120,.4); border-radius: var(--radius-sm); background: rgba(20,6,8,.8); font-size: 13px; color: #ffd6d6; }
+.creature__error button { margin-left: 6px; border: 0; background: none; padding: 0; color: var(--cyan); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.creature__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 12px 0 0; font-size: 12px; color: #8a979e; }
+.creature__caption b { color: var(--cyan); font-weight: 600; }
+@media (max-width: 620px) {
+  .creature__stage { aspect-ratio: 1 / .95; }
+  .creature__open { bottom: 14px; padding: 0 15px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creature__poster, .creature__canvas { transition: none; }
+  .creature:hover .creature__stage.is-idle .creature__poster { transform: none; }
+}

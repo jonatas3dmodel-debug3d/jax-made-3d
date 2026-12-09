@@ -103,6 +103,22 @@ export const projects = [
   { key: "xenoform", group: "creatures", title: "Xenoform: Specimen 01", artstationId: "P6lwZL", categories: ["criaturas"], images: ["covers/xenoform"] },
 ];
 
+// Criatura em destaque no grupo "creatures", com visualizador 3D carregado só quando o visitante pede (src/creature-viewer.js).
+// O GLB (Draco + texturas WebP) e o pôster saem de D:\Projetos zBrush\Esculturas\FAB\Cachorro Esquesito\Modelo\CachorroFAB.fbx.
+// `bytes` = GLB + decodificador Draco (public/draco), para o rótulo de peso do botão.
+export const featuredCreature = {
+  title: "Cachorro Esquisito",
+  model: "/models/criatura-cachorro-esquisito.glb",
+  decoderPath: "/draco/",
+  bytes: 1295784 + 192420 + 58456,
+  poster: {
+    src: "/models/criatura-cachorro-esquisito-1018.webp",
+    srcSet: "/models/criatura-cachorro-esquisito-720.webp 720w, /models/criatura-cachorro-esquisito-1018.webp 1018w",
+    width: 1018,
+    height: 822,
+  },
+};
+
 // Números do topo (os rótulos estão em copy.hero.stats, na mesma ordem).
 export const stats = [{ value: projects.filter((p) => p.group === "games").length }, { value: 3 }, { value: 2, years: true }, { value: 3 }];
 

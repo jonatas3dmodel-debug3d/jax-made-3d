@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profileUrl, syncedAt } from "./artstation.js";
 import { languages } from "./copy.js";
-import { artstation, compareImages, email, groupKeys, marqueeTools, stats, whatsapp } from "./data.js";
+import { artstation, compareImages, email, featuredCreature, groupKeys, marqueeTools, stats, whatsapp } from "./data.js";
 import { buildGallery, localImage } from "./gallery.js";
 import { CountUp, prefersReducedMotion, usePauseOffscreen, useReveal, useScrollEffects, useScrollSpy } from "./hooks.jsx";
 import { LangProvider, useLang } from "./i18n.jsx";
@@ -710,6 +710,155 @@ function GameCard({ project, flip, onOpen }) {
   );
 }
 
+/**
+ * Featured creature with an on-demand 3D viewer (src/creature-viewer.js). Until the visitor clicks "View in 3D"
+ * only the poster image is downloaded; three.js, the Draco decoder and the GLB come after the click.
+ */
+function CreatureFeature() {
+  const { t } = useLang();
+  const c = t.creature;
+  const creature = featuredCreature;
+  const canvasRef = useRef(null);
+  const viewer = useRef(null);
+  const [status, setStatus] = useState("idle"); // idle | loading | ready | failed
+  const [progress, setProgress] = useState(0);
+  const [tris, setTris] = useState(null);
+  const [webgl, setWebgl] = useState(true);
+  const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+  const mb = (creature.bytes / 1e6).toLocaleString(t.htmlLang, { maximumFractionDigits: 1 });
+
+  useEffect(() => {
+    const probe = document.createElement("canvas");
+    setWebgl(Boolean(probe.getContext("webgl2") || probe.getContext("webgl")));
+    return () => viewer.current?.dispose();
+  }, []);
+
+  useEffect(() => {
+    if (status !== "loading" || viewer.current) return undefined;
+    let cancelled = false;
+    import("./creature-viewer.js")
+      .then(({ mountCreature }) => {
+        if (cancelled || !canvasRef.current) return;
+        viewer.current = mountCreature(canvasRef.current, {
+          url: creature.model,
+          decoderPath: creature.decoderPath,
+          sizeHint: creature.bytes,
+          reducedMotion: prefersReducedMotion(),
+          onProgress: (p) => setProgress(Math.round(p * 100)),
+          onReady: ({ triangles }) => {
+            setTris(triangles);
+            setStatus("ready");
+          },
+          onError: () => setStatus("failed"),
+        });
+      })
+      .catch(() => !cancelled && setStatus("failed"));
+    return () => {
+      cancelled = true;
+    };
+  }, [status, creature]);
+
+  // A failed load frees the GPU context right away instead of waiting for a retry or for unmount.
+  useEffect(() => {
+    if (status !== "failed") return;
+    viewer.current?.dispose();
+    viewer.current = null;
+  }, [status]);
+
+  const open = () => {
+    sfx.open();
+    setProgress(0);
+    setStatus("loading");
+  };
+  const close = () => {
+    sfx.close();
+    viewer.current?.dispose();
+    viewer.current = null;
+    setStatus("idle");
+  };
+  const retry = () => {
+    viewer.current?.dispose();
+    viewer.current = null;
+    setProgress(0);
+    setStatus("loading");
+  };
+
+  const live = status === "loading" || status === "ready";
+  return (
+    <article className="game creature reveal" aria-labelledby="creature-title">
+      <div className="game__copy">
+        <span className="game__kicker">{c.kicker}</span>
+        <h4 id="creature-title">
+          <span translate="no">{creature.title}</span>
+        </h4>
+        <p className="game__tagline">{c.tagline}</p>
+        <dl className="game__features">
+          {c.features.map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="chips">
+          {c.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="game__media">
+        <figure className={`creature__stage is-${status}`} aria-label={c.label}>
+          <img
+            className="creature__poster"
+            src={creature.poster.src}
+            srcSet={creature.poster.srcSet}
+            sizes="(max-width: 900px) 92vw, 640px"
+            width={creature.poster.width}
+            height={creature.poster.height}
+            alt={c.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          {live && <canvas ref={canvasRef} className="creature__canvas" aria-hidden="true" />}
+          {status === "loading" && (
+            <span className="creature__progress" role="status">
+              <span>{c.loading(progress)}</span>
+              <i style={{ "--p": `${progress}%` }} aria-hidden="true" />
+            </span>
+          )}
+          {status === "idle" && webgl && (
+            <button type="button" className="creature__open" data-nosfx onClick={open}>
+              <span aria-hidden="true">◈</span> {c.view} <small>{c.weight(mb)}</small>
+            </button>
+          )}
+          {status === "ready" && (
+            <button type="button" className="creature__close" data-nosfx onClick={close}>
+              {c.close} <span aria-hidden="true">✕</span>
+            </button>
+          )}
+          {status === "failed" && (
+            <span className="creature__error" role="alert">
+              {c.error}{" "}
+              <button type="button" onClick={retry}>
+                {c.retry}
+              </button>
+            </span>
+          )}
+        </figure>
+        {status === "ready" && (
+          <p className="creature__caption">
+            <span>
+              <b aria-hidden="true">⟲</b> {coarse ? c.hintTouch : c.hint}
+            </span>
+            {tris && <span translate="no">{c.tris(tris.toLocaleString(t.htmlLang))}</span>}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function Work({ curated, recent, onOpen }) {
   const { t } = useLang();
 
@@ -765,6 +914,8 @@ function Work({ curated, recent, onOpen }) {
                 ))}
               </div>
             ) : (
+              <>
+              {key === "creatures" && <CreatureFeature />}
               <div className="project-grid is-uniform" onPointerMove={tilt} onPointerOut={untilt}>
                 {list.map((project, index) => (
                   <button
@@ -798,6 +949,7 @@ function Work({ curated, recent, onOpen }) {
                   </button>
                 ))}
               </div>
+              </>
             )}
           </div>
         );
