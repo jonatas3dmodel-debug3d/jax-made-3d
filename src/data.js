@@ -163,6 +163,7 @@ export const robloxProjects = [
     key: "elmo-ugc",
     title: "Elmo de Chifres",
     kind: "accessories",
+    wide: true,
     images: rb("elmo-ugc", [["tres4", "threeQuarter"], ["cabeca", "onAvatar"], ["frente", "front"], ["lado", "side"], ["tras", "back"]]),
   },
   {
@@ -192,17 +193,6 @@ export const robloxProjects = [
     // a prévia do card roda muda e em loop; na galeria o vídeo abre com som e controles
     preview: "roblox/vfx-cataclismo/demo",
     images: [{ video: "roblox/vfx-cataclismo/demo", poster: "roblox/vfx-cataclismo/poster", loop: false, view: "video" }],
-  },
-  {
-    key: "eclipse",
-    title: "Eclipse",
-    kind: "vfx",
-    wide: true,
-    preview: "roblox/vfx-eclipse/climax",
-    images: [
-      { video: "roblox/vfx-eclipse/climax", poster: "roblox/vfx-eclipse/poster", loop: true, view: "video" },
-      { image: "roblox/vfx-eclipse/texturas-breakdown", view: "textures" },
-    ],
   },
 ];
 

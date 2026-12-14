@@ -448,14 +448,6 @@
     "w": 1000,
     "h": 1500
   },
-  "roblox/vfx-eclipse/texturas-breakdown": {
-    "widths": [
-      640,
-      1279
-    ],
-    "w": 1279,
-    "h": 1054
-  },
   "roblox/lobo-prateado/costas": {
     "widths": [
       640,
@@ -745,13 +737,6 @@
     ],
     "w": 1280,
     "h": 720
-  },
-  "roblox/vfx-eclipse/poster": {
-    "widths": [
-      560
-    ],
-    "w": 560,
-    "h": 314
   },
   "roblox/monitor-07/tex-frente": {
     "widths": [

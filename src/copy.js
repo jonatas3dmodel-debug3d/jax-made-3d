@@ -207,7 +207,6 @@ const pt = {
       wireSide: "wireframe de perfil",
       wireScreen: "wireframe, detalhe da tela",
       video: "vídeo do efeito",
-      textures: "folha de texturas do efeito",
     },
     projects: {
       "tanuki-escarlate": {
@@ -247,10 +246,6 @@ const pt = {
       cataclismo: {
         description: "Efeito de impacto: o golpe no chão racha o terreno, levanta rochas e espalha fumaça e fendas de lava. O vídeo tem som.",
         tags: ["VFX", "Impacto", "Com som"],
-      },
-      eclipse: {
-        description: "Efeito de eclipse: círculo de runas, esferas escuras e um feixe roxo no clímax. Inclui a folha de texturas usada no efeito.",
-        tags: ["VFX", "Texturas"],
       },
     },
   },
@@ -709,7 +704,6 @@ const en = {
       wireSide: "side wireframe",
       wireScreen: "wireframe, screen detail",
       video: "effect video",
-      textures: "effect texture sheet",
     },
     projects: {
       "tanuki-escarlate": {
@@ -753,10 +747,6 @@ const en = {
         title: "Cataclysm",
         description: "Impact effect: the ground slam cracks the terrain, throws up rocks and spreads smoke and lava fissures. The video has sound.",
         tags: ["VFX", "Impact", "With sound"],
-      },
-      eclipse: {
-        description: "Eclipse effect: a rune circle, dark orbs and a purple beam at the climax. Includes the texture sheet used in the effect.",
-        tags: ["VFX", "Textures"],
       },
     },
   },
