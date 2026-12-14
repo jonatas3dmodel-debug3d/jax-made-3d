@@ -414,5 +414,439 @@
     ],
     "w": 1920,
     "h": 1080
+  },
+  "roblox/corvo-carmesim/lado": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/corvo-carmesim/rosto-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/corvo-carmesim/tres-quartos": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/espada-dk/arame-frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/espada-dk/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/espada-dk/heroi": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "w": 1920,
+    "h": 1080
+  },
+  "roblox/espada-dk/lado": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/vfx-eclipse/texturas-breakdown": {
+    "widths": [
+      640,
+      1279
+    ],
+    "w": 1279,
+    "h": 1054
+  },
+  "roblox/lobo-prateado/costas": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/lobo-prateado/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/lobo-prateado/lado": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/lobo-prateado/prancha": {
+    "widths": [
+      640,
+      1280,
+      1890
+    ],
+    "w": 1890,
+    "h": 900
+  },
+  "roblox/lobo-prateado/rosto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/lobo-prateado/rosto-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/lobo-prateado/tres-quartos": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/runp-o-meter/costas": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/runp-o-meter/frente": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/runp-o-meter/lado": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/runp-o-meter/mostrador": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/robo-coroa/rosto-arame": {
+    "widths": [
+      640,
+      1100
+    ],
+    "w": 1100,
+    "h": 1100
+  },
+  "roblox/robo-coroa/tex-coroa": {
+    "widths": [
+      640,
+      1100
+    ],
+    "w": 1100,
+    "h": 1000
+  },
+  "roblox/robo-coroa/tex-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1400
+  },
+  "roblox/robo-coroa/tex-frente": {
+    "widths": [
+      640,
+      848
+    ],
+    "w": 848,
+    "h": 1264
+  },
+  "roblox/robo-coroa/tex-mao": {
+    "widths": [
+      640,
+      1100
+    ],
+    "w": 1100,
+    "h": 1000
+  },
+  "roblox/robo-coroa/tex-pe": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1100
+  },
+  "roblox/robo-coroa/tex-rosto": {
+    "widths": [
+      640,
+      1100
+    ],
+    "w": 1100,
+    "h": 1100
+  },
+  "roblox/robo-coroa/tex-tres-quartos": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1400
+  },
+  "roblox/robo-coroa/tex-vinil": {
+    "widths": [
+      640,
+      1100
+    ],
+    "w": 1100,
+    "h": 1000
+  },
+  "roblox/robo-coroa/tres-quartos-arame": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1400
+  },
+  "roblox/tanuki-escarlate/costas": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/tanuki-escarlate/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/tanuki-escarlate/lado": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/tanuki-escarlate/lado-d": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/tanuki-escarlate/pose-r15-costas": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/tanuki-escarlate/rosto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/tanuki-escarlate/rosto-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/tanuki-escarlate/tres-quartos": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1500
+  },
+  "roblox/elmo-ugc/cabeca": {
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "w": 1600,
+    "h": 1600
+  },
+  "roblox/elmo-ugc/frente": {
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "w": 1600,
+    "h": 1600
+  },
+  "roblox/elmo-ugc/lado": {
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "w": 1600,
+    "h": 1600
+  },
+  "roblox/elmo-ugc/tras": {
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "w": 1600,
+    "h": 1600
+  },
+  "roblox/elmo-ugc/tres4": {
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "w": 1600,
+    "h": 1600
+  },
+  "roblox/vfx-cataclismo/poster": {
+    "widths": [
+      640,
+      1280
+    ],
+    "w": 1280,
+    "h": 720
+  },
+  "roblox/vfx-eclipse/poster": {
+    "widths": [
+      560
+    ],
+    "w": 560,
+    "h": 314
+  },
+  "roblox/monitor-07/tex-frente": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/tex-baixo": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/tex-topo": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/tex-costas": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/arame-tres-quartos": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/arame-frente": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/arame-lado": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
+  },
+  "roblox/monitor-07/arame-tela": {
+    "widths": [
+      640,
+      1280,
+      1400
+    ],
+    "w": 1400,
+    "h": 1400
   }
 }

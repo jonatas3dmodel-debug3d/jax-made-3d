@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profileUrl, syncedAt } from "./artstation.js";
 import { languages } from "./copy.js";
-import { artstation, compareImages, email, featuredCreature, groupKeys, marqueeTools, stats, whatsapp } from "./data.js";
-import { buildGallery, localImage } from "./gallery.js";
+import { artstation, compareImages, email, featuredCreature, groupKeys, marqueeTools, robloxKinds, stats, whatsapp } from "./data.js";
+import { buildGallery, buildRoblox, localImage } from "./gallery.js";
 import { CountUp, prefersReducedMotion, usePauseOffscreen, useReveal, useScrollEffects, useScrollSpy } from "./hooks.jsx";
 import { LangProvider, useLang } from "./i18n.jsx";
 import { isSoundOn, onSoundChange, setSound, sfx } from "./sfx.js";
 import { loadVisitors } from "./visitors.js";
 
 const contactEndpoint = `https://formsubmit.co/ajax/${email}`;
-const sectionIds = ["trabalhos", "sobre", "experiencia", "contato"];
-const navKeys = { trabalhos: "work", sobre: "about", experiencia: "experience", contato: "contact" };
+const sectionIds = ["trabalhos", "roblox", "sobre", "experiencia", "contato"];
+const navKeys = { trabalhos: "work", roblox: "roblox", sobre: "about", experiencia: "experience", contato: "contact" };
 const cvPt = "/cv/Curriculo-Jonatas-Araujo-PT-BR.pdf";
 const cvEn = "/cv/Jonatas-Araujo-English-CV.pdf";
 
@@ -859,27 +859,28 @@ function CreatureFeature() {
   );
 }
 
+/** Leve inclinação 3D + brilho seguindo o ponteiro nos cards de projeto (`.project`). */
+function tilt(event) {
+  if (prefersReducedMotion()) return;
+  const card = event.target.closest?.(".project");
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  card.style.setProperty("--tilt-x", `${(0.5 - y) * 2.2}deg`);
+  card.style.setProperty("--tilt-y", `${(x - 0.5) * 2.2}deg`);
+  card.style.setProperty("--shine-x", `${x * 100}%`);
+  card.style.setProperty("--shine-y", `${y * 100}%`);
+}
+function untilt(event) {
+  const card = event.target.closest?.(".project");
+  if (!card || card.contains(event.relatedTarget)) return;
+  card.style.setProperty("--tilt-x", "0deg");
+  card.style.setProperty("--tilt-y", "0deg");
+}
+
 function Work({ curated, recent, onOpen }) {
   const { t } = useLang();
-
-  const tilt = (event) => {
-    if (prefersReducedMotion()) return;
-    const card = event.target.closest?.(".project");
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    card.style.setProperty("--tilt-x", `${(0.5 - y) * 2.2}deg`);
-    card.style.setProperty("--tilt-y", `${(x - 0.5) * 2.2}deg`);
-    card.style.setProperty("--shine-x", `${x * 100}%`);
-    card.style.setProperty("--shine-y", `${y * 100}%`);
-  };
-  const untilt = (event) => {
-    const card = event.target.closest?.(".project");
-    if (!card || card.contains(event.relatedTarget)) return;
-    card.style.setProperty("--tilt-x", "0deg");
-    card.style.setProperty("--tilt-y", "0deg");
-  };
 
   return (
     <section className="work section" id="trabalhos" aria-labelledby="work-title">
@@ -964,6 +965,93 @@ function Work({ curated, recent, onOpen }) {
   );
 }
 
+/* -------------------------------------------------------------------------------------------- */
+/* Roblox ("Bloco a Bloco"): galeria filtrável; VFX tocam mudos só na tela, a galeria abre com som. */
+function RobloxCard({ project, order, onOpen }) {
+  const { t } = useLang();
+  const videoRef = useRef(null);
+  useInViewPlay(videoRef, Boolean(project.preview));
+  const { cover, hover } = project;
+  const sizes = project.wide ? "(max-width: 900px) 100vw, 620px" : "(max-width: 900px) 50vw, 310px";
+
+  return (
+    <button
+      type="button"
+      className={`project rbx-card${project.wide ? " is-wide" : ""}${project.preview ? " is-video" : ""}`}
+      onClick={onOpen}
+      aria-label={t.roblox.open(project.title)}
+      style={{ "--i": order }}
+    >
+      {project.preview ? (
+        <video ref={videoRef} src={project.preview} poster={cover.src} muted loop playsInline preload="none" aria-hidden="true" />
+      ) : (
+        <>
+          <img src={cover.src} srcSet={cover.srcSet} sizes={sizes} width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" decoding="async" />
+          {hover && <img className="rbx-card__alt" src={hover.src} srcSet={hover.srcSet} sizes={sizes} alt="" loading="lazy" decoding="async" />}
+        </>
+      )}
+      <span className="project__shade" />
+      <span className="project__shine" aria-hidden="true" />
+      <span className="rbx-card__tags">
+        <span>{t.roblox.kinds[project.kind].one}</span>
+        {project.game && <span className="is-game">{project.game}</span>}
+        {project.images.some((image) => image.video && !image.loop) && <span className="is-sound">♪ {t.roblox.sound}</span>}
+      </span>
+      {project.images.length > 1 && <span className="project__count">{t.work.items(project.images.length)}</span>}
+      <span className="project__copy">
+        <strong translate="no">{project.title}</strong>
+      </span>
+      <span className="project__open" aria-hidden="true">
+        ＋
+      </span>
+    </button>
+  );
+}
+
+function Roblox({ items, onOpen }) {
+  const { t } = useLang();
+  const r = t.roblox;
+  const [kind, setKind] = useState("all");
+  const shown = kind === "all" ? items : items.filter((project) => project.kind === kind);
+  const filters = [["all", r.all, items.length], ...robloxKinds.map((key) => [key, r.kinds[key].title, items.filter((p) => p.kind === key).length])];
+
+  return (
+    <section className="roblox section" id="roblox" aria-labelledby="roblox-title">
+      <div className="section__head reveal">
+        <div>
+          <span className="section__index">02 · {r.nav}</span>
+          <h2 id="roblox-title">{r.title}</h2>
+        </div>
+        <p>{r.text}</p>
+      </div>
+
+      <div className="rbx-credit reveal">
+        <span className="rbx-credit__label">{r.creditLabel}</span>
+        <p>{r.creditText}</p>
+        <ul aria-label={r.creditLabel}>
+          <li translate="no">Mel</li>
+          <li translate="no">Problems</li>
+        </ul>
+      </div>
+
+      <div className="filters rbx-filters reveal" role="group" aria-label={r.filterLabel}>
+        {filters.map(([key, label, count]) => (
+          <button key={key} type="button" aria-pressed={kind === key} onClick={() => setKind(key)}>
+            {label} <small>{String(count).padStart(2, "0")}</small>
+          </button>
+        ))}
+      </div>
+
+      {/* re-keyed by filter: the cards play their entrance again */}
+      <div className="rbx-grid" key={kind} onPointerMove={tilt} onPointerOut={untilt}>
+        {shown.map((project, order) => (
+          <RobloxCard key={project.key} project={project} order={order} onOpen={() => onOpen("roblox", order, 0, shown)} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Recent({ items, onOpen }) {
   const { lang, t } = useLang();
   if (!items.length) return null;
@@ -1007,7 +1095,7 @@ function About() {
   return (
     <section className="about section" id="sobre" aria-labelledby="about-title">
       <div className="about__intro reveal">
-        <span className="section__index">02 · {t.about.kicker}</span>
+        <span className="section__index">03 · {t.about.kicker}</span>
         <h2 id="about-title">
           {t.about.h2a} <em>{t.about.h2b}</em>
         </h2>
@@ -1056,7 +1144,7 @@ function Experience() {
   return (
     <section className="experience section" id="experiencia" aria-labelledby="experience-title">
       <div className="experience__head reveal">
-        <span className="section__index">03 · {t.nav.experience}</span>
+        <span className="section__index">04 · {t.nav.experience}</span>
         <h2 id="experience-title">{e.title}</h2>
         <p>{e.text}</p>
         <a className="button button--ghost" href={cvFor(t)} target="_blank" rel="noreferrer">
@@ -1147,7 +1235,7 @@ function Contact() {
           <img src="/profile/jonatas-araujo.webp" alt={c.portrait} width="600" height="800" loading="lazy" />
         </div>
         <div className="contact__copy reveal" style={{ "--reveal-delay": "120ms" }}>
-          <span className="section__index">04 · {t.nav.contact}</span>
+          <span className="section__index">05 · {t.nav.contact}</span>
           <p className="contact__pre">{c.pre}</p>
           <h2 id="contact-title">{c.h2}</h2>
 
@@ -1293,12 +1381,14 @@ function useInterfaceFx(rootRef) {
 function Home() {
   const { lang, t } = useLang();
   const rootRef = useRef(null);
-  const [box, setBox] = useState(null); // { list: "work" | "recent", index, start }
+  const [box, setBox] = useState(null); // { list: "work" | "recent" | "roblox", index, start, items? }
   const active = useScrollSpy(sectionIds, lang);
 
   const gallery = useMemo(() => buildGallery(lang), [lang]);
+  const roblox = useMemo(() => buildRoblox(lang), [lang]);
   const items = gallery.curated;
-  const boxItems = box?.list === "recent" ? gallery.recent : items;
+  const listOf = useCallback((current) => current.items ?? (current.list === "recent" ? gallery.recent : items), [gallery, items]);
+  const boxItems = box ? listOf(box) : items;
 
   useScrollEffects(rootRef, lang);
   usePauseOffscreen(rootRef, ".hero, .marquee, .contact", lang);
@@ -1306,17 +1396,18 @@ function Home() {
 
   useInterfaceFx(rootRef);
 
-  const openBox = useCallback((list, index, start = 0) => {
+  // `subset`: a lista que o visitante está vendo (ex.: Roblox filtrado); as setas navegam só dentro dela
+  const openBox = useCallback((list, index, start = 0, subset) => {
     sfx.open();
-    setBox({ list, index, start });
+    setBox({ list, index, start, items: subset });
   }, []);
   const changeProject = useCallback(
     (direction) =>
       setBox((current) => {
-        const length = (current.list === "recent" ? gallery.recent : items).length;
+        const length = listOf(current).length;
         return { ...current, start: 0, index: (current.index + direction + length) % length };
       }),
-    [gallery, items],
+    [listOf],
   );
   const closeLightbox = useCallback(() => {
     sfx.close();
@@ -1339,6 +1430,7 @@ function Home() {
           <Hero />
           <Marquee />
           <Work curated={gallery.curated} recent={gallery.recent} onOpen={openBox} />
+          <Roblox items={roblox} onOpen={openBox} />
           <About />
           <Experience />
           <Contact />

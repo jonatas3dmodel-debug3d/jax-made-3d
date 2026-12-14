@@ -1,7 +1,7 @@
 // Monta a galeria no idioma escolhido: projetos curados (com galeria própria ou o projeto completo do ArtStation) e
 // "novidades" (projetos do ArtStation que ainda não estão na galeria curada).
 import { artstationPt, copy } from "./copy.js";
-import { projects } from "./data.js";
+import { projects, robloxProjects } from "./data.js";
 import { items, sizeOf } from "./artstation.js";
 import manifest from "./work-manifest.json";
 
@@ -84,4 +84,31 @@ export function buildGallery(lang) {
     }));
 
   return { curated, recent };
+}
+
+/** Seção Roblox ("Bloco a Bloco"): mesmas imagens/vídeos do manifesto, textos em copy.roblox. */
+export function buildRoblox(lang) {
+  const t = copy[lang].roblox;
+  return robloxProjects.map((project) => {
+    const text = t.projects[project.key];
+    const title = text.title ?? project.title;
+    const images = project.images.map((entry) => {
+      const alt = `${title}, ${t.views[entry.view]}`;
+      return entry.image ? localImage(entry.image, alt) : localVideo(entry, alt);
+    });
+    return {
+      key: project.key,
+      title,
+      kind: project.kind,
+      game: project.game,
+      wide: Boolean(project.wide),
+      preview: project.preview && `/work/${project.preview}.mp4`,
+      subtitle: [t.kinds[project.kind].one, project.game].filter(Boolean).join(" · "),
+      description: text.description,
+      tags: text.tags,
+      cover: images[0],
+      hover: images.find((image, index) => index > 0 && !image.video),
+      images,
+    };
+  });
 }

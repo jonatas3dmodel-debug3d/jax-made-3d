@@ -125,5 +125,86 @@ export const stats = [{ value: projects.filter((p) => p.group === "games").lengt
 // Faixa de ferramentas logo abaixo do topo (nomes próprios, não traduzidos).
 export const marqueeTools = ["Unreal Engine 5", "Unity", "Roblox", "Autodesk Maya", "Blender", "ZBrush", "Substance 3D Painter", "Level Design", "Game Design", "Blockout", "World Building", "Cinematics"];
 
+// Seção "Bloco a Bloco" (Roblox). Origem: C:\Users\HOME\Desktop\potifas\roblox (WebP em public/work/roblox/).
+// `views` = chave de cada imagem em copy.roblox.views (vira o texto alternativo); a 1ª imagem é a capa e a 2ª aparece
+// ao passar o mouse. `game` só quando o PO informou para qual jogo a peça foi feita. `wide` = card em 2 colunas.
+export const robloxKinds = ["characters", "accessories", "props", "vfx"];
+const rb = (folder, views) => views.map(([file, view]) => ({ image: `roblox/${folder}/${file}`, view }));
+export const robloxProjects = [
+  {
+    key: "tanuki-escarlate",
+    title: "Tanuki Escarlate",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("tanuki-escarlate", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"], ["lado", "side"], ["lado-d", "sideOther"], ["costas", "back"], ["pose-r15-costas", "poseBack"], ["rosto", "faceAngle"]]),
+  },
+  {
+    key: "lobo-prateado",
+    title: "Lobo Prateado",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("lobo-prateado", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"], ["lado", "side"], ["costas", "back"], ["rosto", "faceAngle"], ["prancha", "sheet"]]),
+  },
+  {
+    key: "corvo-carmesim",
+    title: "Corvo Carmesim",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("corvo-carmesim", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["lado", "side"]]),
+  },
+  {
+    key: "robo-coroa",
+    title: "Robô Coroado",
+    kind: "characters",
+    game: "Cataclysm Rave",
+    images: rb("robo-coroa", [["tex-rosto", "face"], ["tex-tres-quartos", "threeQuarter"], ["tex-frente", "front"], ["tex-costas", "back"], ["tex-coroa", "crown"], ["tex-mao", "hand"], ["tex-pe", "foot"], ["tex-vinil", "vinyl"], ["tres-quartos-arame", "wire"], ["rosto-arame", "wireFace"]]),
+  },
+  {
+    key: "elmo-ugc",
+    title: "Elmo de Chifres",
+    kind: "accessories",
+    images: rb("elmo-ugc", [["tres4", "threeQuarter"], ["cabeca", "onAvatar"], ["frente", "front"], ["lado", "side"], ["tras", "back"]]),
+  },
+  {
+    key: "espada-dk",
+    title: "DK",
+    kind: "props",
+    wide: true,
+    images: rb("espada-dk", [["heroi", "hero"], ["frente", "front"], ["lado", "side"], ["arame-frente", "wire"]]),
+  },
+  {
+    key: "runp-o-meter",
+    title: "RUNP-O-METER",
+    kind: "props",
+    images: rb("runp-o-meter", [["mostrador", "dial"], ["frente", "front"], ["lado", "side"], ["costas", "back"]]),
+  },
+  {
+    key: "monitor-07",
+    title: "Monitor 07",
+    kind: "props",
+    images: rb("monitor-07", [["tex-frente", "front"], ["tex-baixo", "lowAngle"], ["tex-topo", "topDetail"], ["tex-costas", "back"], ["arame-tres-quartos", "wire"], ["arame-frente", "wireFront"], ["arame-lado", "wireSide"], ["arame-tela", "wireScreen"]]),
+  },
+  {
+    key: "cataclismo",
+    title: "Cataclismo",
+    kind: "vfx",
+    wide: true,
+    // a prévia do card roda muda e em loop; na galeria o vídeo abre com som e controles
+    preview: "roblox/vfx-cataclismo/demo",
+    images: [{ video: "roblox/vfx-cataclismo/demo", poster: "roblox/vfx-cataclismo/poster", loop: false, view: "video" }],
+  },
+  {
+    key: "eclipse",
+    title: "Eclipse",
+    kind: "vfx",
+    wide: true,
+    preview: "roblox/vfx-eclipse/climax",
+    images: [
+      { video: "roblox/vfx-eclipse/climax", poster: "roblox/vfx-eclipse/poster", loop: true, view: "video" },
+      { image: "roblox/vfx-eclipse/texturas-breakdown", view: "textures" },
+    ],
+  },
+];
+
 // Comparação "antes e depois" do topo: blockout e jogo final do mesmo saguão de Block 406 (chaves do manifesto).
 export const compareImages = { before: "block406/01-apartment-lobby", after: "block406/game/01-lobby" };
