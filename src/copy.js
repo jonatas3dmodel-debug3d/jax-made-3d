@@ -218,9 +218,9 @@ const pt = {
         description: "Personagem blocky R15 no estilo anime para o jogo Anime Lords, no Roblox. Vistas de frente, perfil, costas e três quartos, closes do rosto e a prancha de vistas.",
         tags: ["Personagem", "Blocky R15", "Anime Lords"],
       },
-      "corvo-carmesim": {
-        description: "Personagem blocky R15 no estilo anime para o jogo Anime Lords, no Roblox. Rosto de frente, três quartos e perfil.",
-        tags: ["Personagem", "Blocky R15", "Anime Lords"],
+      "itachi-estudo": {
+        description: "Estudo do Itachi original em blocky R15, feito como base de referência para desenvolver os outros personagens do Anime Lords, no Roblox. Close do rosto, três quartos e frente.",
+        tags: ["Personagem", "Blocky R15", "Estudo", "Anime Lords"],
       },
       "robo-coroa": {
         title: "Robô Coroado",
@@ -722,10 +722,10 @@ const en = {
         description: "Anime-style blocky R15 character for the Roblox game Anime Lords. Front, side, back and three-quarter views, face close-ups and the turnaround sheet.",
         tags: ["Character", "Blocky R15", "Anime Lords"],
       },
-      "corvo-carmesim": {
-        title: "Crimson Crow",
-        description: "Anime-style blocky R15 character for the Roblox game Anime Lords. Front face, three-quarter and side views.",
-        tags: ["Character", "Blocky R15", "Anime Lords"],
+      "itachi-estudo": {
+        title: "Itachi (study)",
+        description: "A blocky R15 study of the original Itachi, made as a reference base for developing the other Anime Lords characters on Roblox. Face close-up, three-quarter and front views.",
+        tags: ["Character", "Blocky R15", "Study", "Anime Lords"],
       },
       "robo-coroa": {
         title: "Crowned Robot",

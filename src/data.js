@@ -146,11 +146,11 @@ export const robloxProjects = [
     images: rb("lobo-prateado", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"], ["lado", "side"], ["costas", "back"], ["rosto", "faceAngle"], ["prancha", "sheet"]]),
   },
   {
-    key: "corvo-carmesim",
-    title: "Corvo Carmesim",
+    key: "itachi-estudo",
+    title: "Itachi (estudo)",
     kind: "characters",
     game: "Anime Lords",
-    images: rb("corvo-carmesim", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["lado", "side"]]),
+    images: rb("itachi-estudo", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"]]),
   },
   {
     key: "robo-coroa",

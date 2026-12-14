@@ -415,30 +415,6 @@
     "w": 1920,
     "h": 1080
   },
-  "roblox/corvo-carmesim/lado": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/corvo-carmesim/rosto-frente": {
-    "widths": [
-      640,
-      1200
-    ],
-    "w": 1200,
-    "h": 1200
-  },
-  "roblox/corvo-carmesim/tres-quartos": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
   "roblox/espada-dk/arame-frente": {
     "widths": [
       640,
@@ -848,5 +824,29 @@
     ],
     "w": 1400,
     "h": 1400
+  },
+  "roblox/itachi-estudo/rosto-frente": {
+    "widths": [
+      640,
+      900
+    ],
+    "w": 900,
+    "h": 1000
+  },
+  "roblox/itachi-estudo/tres-quartos": {
+    "widths": [
+      640,
+      900
+    ],
+    "w": 900,
+    "h": 1000
+  },
+  "roblox/itachi-estudo/frente": {
+    "widths": [
+      640,
+      900
+    ],
+    "w": 900,
+    "h": 1000
   }
 }
