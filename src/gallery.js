@@ -102,6 +102,7 @@ export function buildRoblox(lang) {
       kind: project.kind,
       game: project.game,
       wide: Boolean(project.wide),
+      full: Boolean(project.full),
       preview: project.preview && `/work/${project.preview}.mp4`,
       subtitle: [t.kinds[project.kind].one, project.game].filter(Boolean).join(" · "),
       description: text.description,

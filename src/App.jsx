@@ -972,12 +972,12 @@ function RobloxCard({ project, order, onOpen }) {
   const videoRef = useRef(null);
   useInViewPlay(videoRef, Boolean(project.preview));
   const { cover, hover } = project;
-  const sizes = project.wide ? "(max-width: 900px) 100vw, 620px" : "(max-width: 900px) 50vw, 310px";
+  const sizes = project.full ? "(max-width: 1280px) 100vw, 1240px" : project.wide ? "(max-width: 900px) 100vw, 620px" : "(max-width: 900px) 50vw, 310px";
 
   return (
     <button
       type="button"
-      className={`project rbx-card${project.wide ? " is-wide" : ""}${project.preview ? " is-video" : ""}`}
+      className={`project rbx-card${project.wide ? " is-wide" : ""}${project.full ? " is-full" : ""}${project.preview ? " is-video" : ""}`}
       onClick={onOpen}
       aria-label={t.roblox.open(project.title)}
       style={{ "--i": order }}
@@ -1013,6 +1013,7 @@ function Roblox({ items, onOpen }) {
   const r = t.roblox;
   const [kind, setKind] = useState("all");
   const shown = kind === "all" ? items : items.filter((project) => project.kind === kind);
+  const groups = robloxKinds.filter((key) => kind === "all" || kind === key).map((key) => [key, shown.filter((project) => project.kind === key)]);
   const filters = [["all", r.all, items.length], ...robloxKinds.map((key) => [key, r.kinds[key].title, items.filter((p) => p.kind === key).length])];
 
   return (
@@ -1043,9 +1044,19 @@ function Roblox({ items, onOpen }) {
       </div>
 
       {/* re-keyed by filter: the cards play their entrance again */}
-      <div className="rbx-grid" key={kind} onPointerMove={tilt} onPointerOut={untilt}>
-        {shown.map((project, order) => (
-          <RobloxCard key={project.key} project={project} order={order} onOpen={() => onOpen("roblox", order, 0, shown)} />
+      <div className="rbx-groups" key={kind}>
+        {groups.map(([key, list]) => (
+          <div className="rbx-group" key={key} role="group" aria-labelledby={`rbx-${key}`}>
+            <header className="rbx-group__head">
+              <h3 id={`rbx-${key}`}>{r.kinds[key].title}</h3>
+              <p>{r.kinds[key].text}</p>
+            </header>
+            <div className="rbx-grid" onPointerMove={tilt} onPointerOut={untilt}>
+              {list.map((project, order) => (
+                <RobloxCard key={project.key} project={project} order={order} onOpen={() => onOpen("roblox", shown.indexOf(project), 0, shown)} />
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </section>

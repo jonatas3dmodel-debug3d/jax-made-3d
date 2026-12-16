@@ -833,5 +833,375 @@
     ],
     "w": 900,
     "h": 1000
+  },
+  "roblox/cabelo-coques-coracao/vestido-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/cabelo-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/vestido-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/vestido-perto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/vestido-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/vestido-tres-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/cabelo-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/cabelo-lado": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/cabelo-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-coques-coracao/wire-textura": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-coques-coracao/wire-frente": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-coques-coracao/wire-tres": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-coques-coracao/wire-costas": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-coques-coracao/wire-puro": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-coques-coracao/prancha-portfolio": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "w": 1920,
+    "h": 1920
+  },
+  "roblox/cabelo-maria-chiquinha/vestido-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/cabelo-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/vestido-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/vestido-perto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/vestido-tres-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/cabelo-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/cabelo-lado": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/cabelo-tres-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-maria-chiquinha/wire-textura": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-maria-chiquinha/wire-frente": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-maria-chiquinha/wire-tres": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-maria-chiquinha/wire-costas": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-maria-chiquinha/wire-puro": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-maria-chiquinha/prancha-portfolio": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "w": 1920,
+    "h": 1920
+  },
+  "roblox/cabelo-rabos-altos/vestido-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/cabelo-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/vestido-frente": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/vestido-perto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/vestido-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/vestido-tres-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/cabelo-tres": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/cabelo-lado": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/cabelo-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/cabelo-rabos-altos/wire-textura": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-rabos-altos/wire-frente": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-rabos-altos/wire-tres": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-rabos-altos/wire-costas": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-rabos-altos/wire-puro": {
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "w": 1500,
+    "h": 1001
+  },
+  "roblox/cabelo-rabos-altos/prancha-portfolio": {
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "w": 1920,
+    "h": 1920
   }
 }

@@ -127,8 +127,9 @@ export const marqueeTools = ["Unreal Engine 5", "Unity", "Roblox", "Autodesk May
 
 // Seção "Bloco a Bloco" (Roblox). Origem: C:\Users\HOME\Desktop\potifas\roblox (WebP em public/work/roblox/).
 // `views` = chave de cada imagem em copy.roblox.views (vira o texto alternativo); a 1ª imagem é a capa e a 2ª aparece
-// ao passar o mouse. `game` só quando o PO informou para qual jogo a peça foi feita. `wide` = card em 2 colunas.
-export const robloxKinds = ["characters", "accessories", "props", "vfx"];
+// ao passar o mouse. `game` só quando o PO informou para qual jogo a peça foi feita. `wide` = card em 2 colunas;
+// `full` = card na largura toda da grade.
+export const robloxKinds = ["characters", "ugc", "props", "vfx"];
 const rb = (folder, views) => views.map(([file, view]) => ({ image: `roblox/${folder}/${file}`, view }));
 export const robloxProjects = [
   {
@@ -162,9 +163,26 @@ export const robloxProjects = [
   {
     key: "elmo-ugc",
     title: "Elmo de Chifres",
-    kind: "accessories",
-    wide: true,
+    kind: "ugc",
     images: rb("elmo-ugc", [["tres4", "threeQuarter"], ["cabeca", "onAvatar"], ["frente", "front"], ["lado", "side"], ["tras", "back"]]),
+  },
+  {
+    key: "cabelo-coques-coracao",
+    title: "Coques de Coração",
+    kind: "ugc",
+    images: rb("cabelo-coques-coracao", [["vestido-tres", "wornThreeQuarter"], ["cabelo-frente", "front"], ["vestido-frente", "wornFront"], ["vestido-perto", "wornClose"], ["vestido-costas", "wornBack"], ["vestido-tres-costas", "wornBackAngle"], ["cabelo-tres", "threeQuarter"], ["cabelo-lado", "side"], ["cabelo-costas", "back"], ["wire-textura", "wireTexture"], ["wire-frente", "wireFront"], ["wire-tres", "wire"], ["wire-costas", "wireBack"], ["wire-puro", "wirePure"], ["prancha-portfolio", "sheet"]]),
+  },
+  {
+    key: "cabelo-maria-chiquinha",
+    title: "Maria-Chiquinha",
+    kind: "ugc",
+    images: rb("cabelo-maria-chiquinha", [["vestido-tres", "wornThreeQuarter"], ["cabelo-frente", "front"], ["vestido-frente", "wornFront"], ["vestido-perto", "wornClose"], ["vestido-tres-costas", "wornBackAngle"], ["cabelo-tres", "threeQuarter"], ["cabelo-lado", "side"], ["cabelo-tres-costas", "backAngle"], ["wire-textura", "wireTexture"], ["wire-frente", "wireFront"], ["wire-tres", "wire"], ["wire-costas", "wireBack"], ["wire-puro", "wirePure"], ["prancha-portfolio", "sheet"]]),
+  },
+  {
+    key: "cabelo-rabos-altos",
+    title: "Rabos Altos",
+    kind: "ugc",
+    images: rb("cabelo-rabos-altos", [["vestido-tres", "wornThreeQuarter"], ["cabelo-frente", "front"], ["vestido-frente", "wornFront"], ["vestido-perto", "wornClose"], ["vestido-costas", "wornBack"], ["vestido-tres-costas", "wornBackAngle"], ["cabelo-tres", "threeQuarter"], ["cabelo-lado", "side"], ["cabelo-costas", "back"], ["wire-textura", "wireTexture"], ["wire-frente", "wireFront"], ["wire-tres", "wire"], ["wire-costas", "wireBack"], ["wire-puro", "wirePure"], ["prancha-portfolio", "sheet"]]),
   },
   {
     key: "espada-dk",
@@ -189,7 +207,7 @@ export const robloxProjects = [
     key: "cataclismo",
     title: "Cataclismo",
     kind: "vfx",
-    wide: true,
+    full: true,
     // a prévia do card roda muda e em loop; na galeria o vídeo abre com som e controles
     preview: "roblox/vfx-cataclismo/demo",
     images: [{ video: "roblox/vfx-cataclismo/demo", poster: "roblox/vfx-cataclismo/poster", loop: false, view: "video" }],
