@@ -357,6 +357,13 @@ const pt = {
       { name: "CINEP", role: "Artista 3D", text: "Projeto de resort em realidade virtual (VR): UV Mapping, texturização, organização de malhas 3D e preparação de modelos para VR." },
       { name: "Projetos Roblox", role: "Artista 3D", text: "Produção de experiências para criadores de conteúdo brasileiros: modelagem de criaturas estilizadas e props; organização de assets para integração ao Roblox." },
     ],
+    beyondTitle: "Além dos games",
+    beyondText: "Também trabalho bem fora da área de jogos e arte, e estou aberto a essas oportunidades.",
+    beyond: [
+      { name: "Vendas", role: "Presencial", text: "Vendas diretas, apresentação de produtos, negociação e fechamento." },
+      { name: "Atendimento", role: "Presencial e online", text: "Atendimento ao cliente em pessoa e pelo WhatsApp, com boa comunicação, tirando dúvidas e cuidando do relacionamento." },
+      { name: "Adaptação", role: "Novas áreas", text: "Aprendo rápido e me adapto a funções novas: com alguém disposto a me ensinar, eu pego o ritmo e entrego." },
+    ],
     educationTitle: "Formação e idiomas",
     education: [
       { title: "Formação em Game Design", place: "Zion Escola de Entretenimento", note: "Curso de 2 anos, concluído" },
@@ -881,6 +888,13 @@ const en = {
       { name: "Revee", role: "Environment Artist", text: "Modeled assets and assembled Unreal Engine environments for scenes of Canindé Stadium and the Municipal Theater of São Paulo." },
       { name: "CINEP", role: "3D Artist", text: "VR resort project: prepared 3D models for virtual reality, including UV unwrapping, texturing and mesh organization." },
       { name: "Roblox projects", role: "3D Artist", text: "Created stylized creatures and props, and organized game assets for integration into Roblox experiences for Brazilian content creators." },
+    ],
+    beyondTitle: "Beyond games",
+    beyondText: "I also work well outside games and art, and I'm open to those opportunities.",
+    beyond: [
+      { name: "Sales", role: "In person", text: "Direct sales, product presentation, negotiation and closing." },
+      { name: "Customer service", role: "In person and online", text: "Helping customers face to face and over WhatsApp, with clear communication, answering questions and looking after the relationship." },
+      { name: "Adaptability", role: "New fields", text: "I learn fast and adapt to new roles: with someone willing to teach me, I get up to speed and deliver." },
     ],
     educationTitle: "Education and languages",
     education: [

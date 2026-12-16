@@ -1195,6 +1195,20 @@ function Experience() {
         </div>
 
         <div className="experience__block reveal">
+          <h3>{e.beyondTitle}</h3>
+          <p className="experience__note">{e.beyondText}</p>
+          <div className="cards">
+            {e.beyond.map((item) => (
+              <article key={item.name}>
+                <small>{item.role}</small>
+                <h4>{item.name}</h4>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="experience__block reveal">
           <h3>{e.educationTitle}</h3>
           <div className="cards cards--two">
             {e.education.map((item) => (
