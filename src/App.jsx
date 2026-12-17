@@ -1013,8 +1013,9 @@ function Roblox({ items, onOpen }) {
   const r = t.roblox;
   const [kind, setKind] = useState("all");
   const shown = kind === "all" ? items : items.filter((project) => project.kind === kind);
-  const groups = robloxKinds.filter((key) => kind === "all" || kind === key).map((key) => [key, shown.filter((project) => project.kind === key)]);
-  const filters = [["all", r.all, items.length], ...robloxKinds.map((key) => [key, r.kinds[key].title, items.filter((p) => p.kind === key).length])];
+  const kinds = robloxKinds.filter((key) => items.some((project) => project.kind === key));
+  const groups = kinds.filter((key) => kind === "all" || kind === key).map((key) => [key, shown.filter((project) => project.kind === key)]);
+  const filters = [["all", r.all, items.length], ...kinds.map((key) => [key, r.kinds[key].title, items.filter((p) => p.kind === key).length])];
 
   return (
     <section className="roblox section" id="roblox" aria-labelledby="roblox-title">
@@ -1024,15 +1025,6 @@ function Roblox({ items, onOpen }) {
           <h2 id="roblox-title">{r.title}</h2>
         </div>
         <p>{r.text}</p>
-      </div>
-
-      <div className="rbx-credit reveal">
-        <span className="rbx-credit__label">{r.creditLabel}</span>
-        <p>{r.creditText}</p>
-        <ul aria-label={r.creditLabel}>
-          <li translate="no">Mel</li>
-          <li translate="no">Problems</li>
-        </ul>
       </div>
 
       <div className="filters rbx-filters reveal" role="group" aria-label={r.filterLabel}>
@@ -1185,10 +1177,22 @@ function Experience() {
           <h3>{e.freelanceTitle}</h3>
           <div className="cards">
             {e.freelance.map((item) => (
-              <article key={item.name}>
+              <article key={item.name} className={item.clients && "has-clients"}>
                 <small>{item.role}</small>
                 <h4 translate="no">{item.name}</h4>
                 <p>{item.text}</p>
+                {item.clients && (
+                  <div className="clients">
+                    <span>{item.clientsLabel}</span>
+                    <ul>
+                      {item.clients.map((client) => (
+                        <li key={client} translate="no">
+                          {client}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </article>
             ))}
           </div>

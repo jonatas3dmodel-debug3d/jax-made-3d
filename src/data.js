@@ -129,6 +129,7 @@ export const marqueeTools = ["Unreal Engine 5", "Unity", "Roblox", "Autodesk May
 // `views` = chave de cada imagem em copy.roblox.views (vira o texto alternativo); a 1ª imagem é a capa e a 2ª aparece
 // ao passar o mouse. `game` só quando o PO informou para qual jogo a peça foi feita. `wide` = card em 2 colunas;
 // `full` = card na largura toda da grade.
+// Um tipo sem projetos (hoje, vfx) não aparece nos filtros nem na grade.
 export const robloxKinds = ["characters", "ugc", "props", "vfx"];
 const rb = (folder, views) => views.map(([file, view]) => ({ image: `roblox/${folder}/${file}`, view }));
 const shinobiViews = [["busto", "bust"], ["frente", "front"], ["cabeca-virada", "headTurned"], ["busto-costas", "bustBack"]];
@@ -232,15 +233,6 @@ export const robloxProjects = [
     title: "Monitor 07",
     kind: "props",
     images: rb("monitor-07", [["tex-frente", "front"], ["tex-baixo", "lowAngle"], ["tex-topo", "topDetail"], ["tex-costas", "back"], ["arame-tres-quartos", "wire"], ["arame-frente", "wireFront"], ["arame-lado", "wireSide"], ["arame-tela", "wireScreen"]]),
-  },
-  {
-    key: "cataclismo",
-    title: "Cataclismo",
-    kind: "vfx",
-    full: true,
-    // a prévia do card roda muda e em loop; na galeria o vídeo abre com som e controles
-    preview: "roblox/vfx-cataclismo/demo",
-    images: [{ video: "roblox/vfx-cataclismo/demo", poster: "roblox/vfx-cataclismo/poster", loop: false, view: "video" }],
   },
 ];
 

@@ -169,9 +169,7 @@ const pt = {
   roblox: {
     nav: "Roblox",
     title: "Bloco a Bloco",
-    text: "Minha modelagem 3D para o Roblox: personagens feitos para jogos da plataforma, itens UGC, props e efeitos visuais. Filtre por tipo e abra cada peça para ver todos os ângulos.",
-    creditLabel: "Freelance para criadores de Roblox",
-    creditText: "Modelos 3D sob encomenda para dois grandes YouTubers de Roblox:",
+    text: "Minha modelagem 3D para o Roblox: personagens feitos para jogos da plataforma, itens UGC e props. Filtre por tipo e abra cada peça para ver todos os ângulos.",
     filterLabel: "Filtrar trabalhos de Roblox por tipo",
     all: "Todos",
     kinds: {
@@ -280,10 +278,6 @@ const pt = {
         description: "Monitor suspenso com tela de sinal ao vivo (CH-07) e pistão iluminado. Renders texturizados de frente, de baixo, de costas e um close da parte de cima, mais o wireframe.",
         tags: ["Prop", "Hard surface"],
       },
-      cataclismo: {
-        description: "Efeito de impacto: o golpe no chão racha o terreno, levanta rochas e espalha fumaça e fendas de lava. O vídeo tem som.",
-        tags: ["VFX", "Impacto", "Com som"],
-      },
     },
   },
   featured: {
@@ -369,9 +363,9 @@ const pt = {
     ],
     freelanceTitle: "Projetos freelance",
     freelance: [
+      { name: "Projetos Roblox", role: "Artista 3D", text: "Produção de experiências para criadores de conteúdo brasileiros: modelagem de criaturas estilizadas e props; organização de assets para integração ao Roblox.", clientsLabel: "Entre os clientes, dois grandes YouTubers de Roblox", clients: ["Mel", "Problems"] },
       { name: "Revee", role: "Environment Artist", text: "Ambientação do Estádio do Canindé e do Teatro Municipal de São Paulo: modelagem de assets, montagem de ambientes na Unreal Engine e composição visual." },
       { name: "CINEP", role: "Artista 3D", text: "Projeto de resort em realidade virtual (VR): UV Mapping, texturização, organização de malhas 3D e preparação de modelos para VR." },
-      { name: "Projetos Roblox", role: "Artista 3D", text: "Produção de experiências para criadores de conteúdo brasileiros: modelagem de criaturas estilizadas e props; organização de assets para integração ao Roblox." },
     ],
     beyondTitle: "Além dos games",
     beyondText: "Também trabalho bem fora da área de jogos e arte, e estou aberto a essas oportunidades.",
@@ -710,9 +704,7 @@ const en = {
   roblox: {
     nav: "Roblox",
     title: "Block by Block",
-    text: "My 3D modeling for Roblox: characters made for games on the platform, UGC items, props and visual effects. Filter by type and open each piece to see every angle.",
-    creditLabel: "Freelance for Roblox creators",
-    creditText: "Commissioned 3D models for two big Roblox YouTubers:",
+    text: "My 3D modeling for Roblox: characters made for games on the platform, UGC items and props. Filter by type and open each piece to see every angle.",
     filterLabel: "Filter Roblox work by type",
     all: "All",
     kinds: {
@@ -825,11 +817,6 @@ const en = {
         description: "Hanging monitor with a live-signal screen (CH-07) and a lit piston. Textured renders from the front, from below, from the back and a close-up of the top, plus the wireframe.",
         tags: ["Prop", "Hard surface"],
       },
-      cataclismo: {
-        title: "Cataclysm",
-        description: "Impact effect: the ground slam cracks the terrain, throws up rocks and spreads smoke and lava fissures. The video has sound.",
-        tags: ["VFX", "Impact", "With sound"],
-      },
     },
   },
   featured: {
@@ -915,9 +902,9 @@ const en = {
     ],
     freelanceTitle: "Freelance projects",
     freelance: [
+      { name: "Roblox projects", role: "3D Artist", text: "Created stylized creatures and props, and organized game assets for integration into Roblox experiences for Brazilian content creators.", clientsLabel: "Clients include two big Roblox YouTubers", clients: ["Mel", "Problems"] },
       { name: "Revee", role: "Environment Artist", text: "Modeled assets and assembled Unreal Engine environments for scenes of Canindé Stadium and the Municipal Theater of São Paulo." },
       { name: "CINEP", role: "3D Artist", text: "VR resort project: prepared 3D models for virtual reality, including UV unwrapping, texturing and mesh organization." },
-      { name: "Roblox projects", role: "3D Artist", text: "Created stylized creatures and props, and organized game assets for integration into Roblox experiences for Brazilian content creators." },
     ],
     beyondTitle: "Beyond games",
     beyondText: "I also work well outside games and art, and I'm open to those opportunities.",
