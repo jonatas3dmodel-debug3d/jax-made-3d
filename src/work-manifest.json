@@ -448,63 +448,6 @@
     "w": 1000,
     "h": 1500
   },
-  "roblox/lobo-prateado/costas": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/lobo-prateado/frente": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/lobo-prateado/lado": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/lobo-prateado/prancha": {
-    "widths": [
-      640,
-      1280,
-      1890
-    ],
-    "w": 1890,
-    "h": 900
-  },
-  "roblox/lobo-prateado/rosto": {
-    "widths": [
-      640,
-      1200
-    ],
-    "w": 1200,
-    "h": 1200
-  },
-  "roblox/lobo-prateado/rosto-frente": {
-    "widths": [
-      640,
-      1200
-    ],
-    "w": 1200,
-    "h": 1200
-  },
-  "roblox/lobo-prateado/tres-quartos": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
   "roblox/runp-o-meter/costas": {
     "widths": [
       640,
@@ -620,70 +563,6 @@
     ],
     "w": 1200,
     "h": 1400
-  },
-  "roblox/tanuki-escarlate/costas": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/tanuki-escarlate/frente": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/tanuki-escarlate/lado": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/tanuki-escarlate/lado-d": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/tanuki-escarlate/pose-r15-costas": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
-  },
-  "roblox/tanuki-escarlate/rosto": {
-    "widths": [
-      640,
-      1200
-    ],
-    "w": 1200,
-    "h": 1200
-  },
-  "roblox/tanuki-escarlate/rosto-frente": {
-    "widths": [
-      640,
-      1200
-    ],
-    "w": 1200,
-    "h": 1200
-  },
-  "roblox/tanuki-escarlate/tres-quartos": {
-    "widths": [
-      640,
-      1000
-    ],
-    "w": 1000,
-    "h": 1500
   },
   "roblox/elmo-ugc/cabeca": {
     "widths": [
@@ -1203,5 +1082,197 @@
     ],
     "w": 1920,
     "h": 1920
+  },
+  "roblox/itachi/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/itachi/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/itachi/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/itachi/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/kakashi/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/kakashi/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/kakashi/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/kakashi/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/gaara/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/gaara/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/gaara/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/gaara/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/sakura/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/sakura/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/sakura/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/sakura/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/rock-lee/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/rock-lee/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/rock-lee/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/rock-lee/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/konohamaru/busto": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/konohamaru/frente": {
+    "widths": [
+      640,
+      1000
+    ],
+    "w": 1000,
+    "h": 1400
+  },
+  "roblox/konohamaru/cabeca-virada": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
+  },
+  "roblox/konohamaru/busto-costas": {
+    "widths": [
+      640,
+      1200
+    ],
+    "w": 1200,
+    "h": 1200
   }
 }

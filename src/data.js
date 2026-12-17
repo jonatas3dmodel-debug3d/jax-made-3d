@@ -131,20 +131,50 @@ export const marqueeTools = ["Unreal Engine 5", "Unity", "Roblox", "Autodesk May
 // `full` = card na largura toda da grade.
 export const robloxKinds = ["characters", "ugc", "props", "vfx"];
 const rb = (folder, views) => views.map(([file, view]) => ({ image: `roblox/${folder}/${file}`, view }));
+const shinobiViews = [["busto", "bust"], ["frente", "front"], ["cabeca-virada", "headTurned"], ["busto-costas", "bustBack"]];
 export const robloxProjects = [
+  // Shinobis R6: renders de D:\RobloxArts\pedidos\SHINOBIS_R6\Preview\<nome>
   {
-    key: "tanuki-escarlate",
-    title: "Tanuki Escarlate",
+    key: "itachi",
+    title: "Itachi",
     kind: "characters",
     game: "Anime Lords",
-    images: rb("tanuki-escarlate", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"], ["lado", "side"], ["lado-d", "sideOther"], ["costas", "back"], ["pose-r15-costas", "poseBack"], ["rosto", "faceAngle"]]),
+    images: rb("itachi", shinobiViews),
   },
   {
-    key: "lobo-prateado",
-    title: "Lobo Prateado",
+    key: "kakashi",
+    title: "Kakashi",
     kind: "characters",
     game: "Anime Lords",
-    images: rb("lobo-prateado", [["rosto-frente", "face"], ["tres-quartos", "threeQuarter"], ["frente", "front"], ["lado", "side"], ["costas", "back"], ["rosto", "faceAngle"], ["prancha", "sheet"]]),
+    images: rb("kakashi", shinobiViews),
+  },
+  {
+    key: "gaara",
+    title: "Gaara",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("gaara", shinobiViews),
+  },
+  {
+    key: "sakura",
+    title: "Sakura",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("sakura", shinobiViews),
+  },
+  {
+    key: "rock-lee",
+    title: "Rock Lee",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("rock-lee", shinobiViews),
+  },
+  {
+    key: "konohamaru",
+    title: "Konohamaru",
+    kind: "characters",
+    game: "Anime Lords",
+    images: rb("konohamaru", shinobiViews),
   },
   {
     key: "itachi-estudo",

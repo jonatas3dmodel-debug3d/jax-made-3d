@@ -184,13 +184,13 @@ const pt = {
     sound: "com som",
     views: {
       face: "rosto de frente",
-      faceAngle: "rosto em ângulo",
+      bust: "busto em três quartos",
+      bustBack: "busto de costas",
+      headTurned: "com a cabeça virada",
       threeQuarter: "vista em três quartos",
       front: "vista de frente",
       side: "vista de perfil",
-      sideOther: "perfil do outro lado",
       back: "vista de costas",
-      poseBack: "pose de costas",
       sheet: "prancha de vistas",
       crown: "detalhe da coroa",
       hand: "detalhe da mão",
@@ -218,13 +218,29 @@ const pt = {
       video: "vídeo do efeito",
     },
     projects: {
-      "tanuki-escarlate": {
-        description: "Personagem blocky R15 no estilo anime para o jogo Anime Lords, no Roblox. Vistas de frente, perfil dos dois lados, costas e três quartos, pose e closes do rosto.",
-        tags: ["Personagem", "Blocky R15", "Anime Lords"],
+      "itachi": {
+        description: "Personagem blocky R6 inspirado em Itachi, de Naruto, para o jogo Anime Lords, no Roblox: manto escuro de gola alta com detalhes vermelhos e rabo de cavalo longo.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
       },
-      "lobo-prateado": {
-        description: "Personagem blocky R15 no estilo anime para o jogo Anime Lords, no Roblox. Vistas de frente, perfil, costas e três quartos, closes do rosto e a prancha de vistas.",
-        tags: ["Personagem", "Blocky R15", "Anime Lords"],
+      "kakashi": {
+        description: "Personagem blocky R6 inspirado em Kakashi, de Naruto, para o jogo Anime Lords, no Roblox: cabelo prateado espetado, máscara e colete com bolsa e pergaminhos.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
+      },
+      "gaara": {
+        description: "Personagem blocky R6 inspirado em Gaara, de Naruto, para o jogo Anime Lords, no Roblox: cabelo vermelho espetado, bandana e a cabaça nas costas.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
+      },
+      "sakura": {
+        description: "Personagem blocky R6 inspirado em Sakura, de Naruto, para o jogo Anime Lords, no Roblox: cabelo rosa com bandana, blusa vermelha de zíper e emblema nas costas.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
+      },
+      "rock-lee": {
+        description: "Personagem blocky R6 inspirado em Rock Lee, de Naruto, para o jogo Anime Lords, no Roblox: cabelo tigela, macacão verde e faixas nos braços.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
+      },
+      "konohamaru": {
+        description: "Personagem blocky R6 inspirado em Konohamaru, de Naruto, para o jogo Anime Lords, no Roblox: cabelo espetado, cachecol azul e pergaminho nas costas.",
+        tags: ["Personagem", "Blocky R6", "Anime Lords"],
       },
       "itachi-estudo": {
         description: "Estudo do Itachi original em blocky R15, feito como base de referência para desenvolver os outros personagens do Anime Lords, no Roblox. Close do rosto, três quartos e frente.",
@@ -709,13 +725,13 @@ const en = {
     sound: "with sound",
     views: {
       face: "face, front view",
-      faceAngle: "face, angled view",
+      bust: "three-quarter bust",
+      bustBack: "bust from behind",
+      headTurned: "with the head turned",
       threeQuarter: "three-quarter view",
       front: "front view",
       side: "side view",
-      sideOther: "other side view",
       back: "back view",
-      poseBack: "pose from behind",
       sheet: "turnaround sheet",
       crown: "crown detail",
       hand: "hand detail",
@@ -743,15 +759,29 @@ const en = {
       video: "effect video",
     },
     projects: {
-      "tanuki-escarlate": {
-        title: "Scarlet Tanuki",
-        description: "Anime-style blocky R15 character for the Roblox game Anime Lords. Front, both sides, back and three-quarter views, a pose and face close-ups.",
-        tags: ["Character", "Blocky R15", "Anime Lords"],
+      "itachi": {
+        description: "Blocky R6 character inspired by Itachi from Naruto, for the Roblox game Anime Lords: dark high-collared cloak with red details and a long ponytail.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
       },
-      "lobo-prateado": {
-        title: "Silver Wolf",
-        description: "Anime-style blocky R15 character for the Roblox game Anime Lords. Front, side, back and three-quarter views, face close-ups and the turnaround sheet.",
-        tags: ["Character", "Blocky R15", "Anime Lords"],
+      "kakashi": {
+        description: "Blocky R6 character inspired by Kakashi from Naruto, for the Roblox game Anime Lords: spiky silver hair, a mask and a vest with a pouch and scrolls.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
+      },
+      "gaara": {
+        description: "Blocky R6 character inspired by Gaara from Naruto, for the Roblox game Anime Lords: spiky red hair, a headband and the gourd on the back.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
+      },
+      "sakura": {
+        description: "Blocky R6 character inspired by Sakura from Naruto, for the Roblox game Anime Lords: pink hair with a headband, a red zip-up top and an emblem on the back.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
+      },
+      "rock-lee": {
+        description: "Blocky R6 character inspired by Rock Lee from Naruto, for the Roblox game Anime Lords: bowl cut, green jumpsuit and arm wraps.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
+      },
+      "konohamaru": {
+        description: "Blocky R6 character inspired by Konohamaru from Naruto, for the Roblox game Anime Lords: spiky hair, a blue scarf and a scroll on the back.",
+        tags: ["Character", "Blocky R6", "Anime Lords"],
       },
       "itachi-estudo": {
         title: "Itachi (study)",
